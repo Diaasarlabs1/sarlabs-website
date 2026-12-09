@@ -1,0 +1,35 @@
+/* SAR Labs website v3: shared colour layer for the sub-pages (brands, certifications, brand pages).
+   v2 colour system on the site_v07 design (Diaa 2026-12-07, V734-V737): ground Lab White 50 #F3F3F2, cards Amethyst 100 #E8E6EE,
+   secondary Amethyst 200 #D4D1DC, muted text Amethyst 700 #58506B, Smoky Amethyst footer, the black pill as the one primary action. */
+:root{--g50:#F3F3F2;--am100:#E8E6EE;--am200:#D4D1DC;--am700:#58506B;--am:#342A48}
+html,body{background:var(--g50)}
+.hdr{background:rgba(243,243,242,.92)!important;color:var(--black)!important;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:none!important}
+.hdr nav a{color:var(--iron)}.hdr nav a:hover{background:var(--am100)!important;color:var(--black)}
+.hdr .cta{background:var(--black)!important;color:var(--white)!important}
+.hdr .cta i{background:var(--white)!important}.hdr .cta i::before{border-color:var(--black)!important}
+.hdr .menu-b{background:var(--am200)!important;color:var(--black)!important}
+.hdr :focus-visible{outline-color:var(--am)!important}
+.sec{background:transparent}
+.bh{background:var(--g50)!important;color:var(--black)!important}
+.bh img{filter:brightness(0) invert(.075)}
+.bh .mono,.bh .lbl,.bh .k{color:var(--am700)!important}
+.bh p,.bh h1{color:var(--black)!important}
+.cta.go,.cta.big.go{background:var(--black)!important;color:var(--white)!important}
+.cta.go i{background:var(--white)!important}.cta.go i::before{border-color:var(--black)!important}
+.bstart{background:var(--am100)!important;color:var(--black)!important}
+.bstart .sh .lbl,.bstart .mono{color:var(--am700)!important}
+.bstart p,.bstart h2{color:var(--black)!important}
+.bnav a{color:var(--iron)!important}.bnav a b{color:var(--black)!important}
+.bstart :focus-visible{outline-color:var(--am)!important}
+.ft{background:var(--am)!important;color:var(--am200)!important}
+.ft a{color:var(--white)}
+mark.tbc{display:none!important}
+/* brand pages */
+.bh .k{background:var(--am100)!important;color:var(--am700)!important}
+.row{background:var(--am100)!important}
+.prod div{background:var(--am100)!important;color:var(--am700)!important}
+.cta.ru,.cta.big.ru{background:var(--black)!important;color:var(--white)!important}
+.cta.ru i{background:var(--white)!important}.cta.ru i::before{border-color:var(--black)!important}
+.ccard a{background:var(--am100)!important}.ccard.key a{background:var(--am)!important;color:var(--white)!important}
+.ccard.key a .cv,.ccard.key a .go{color:var(--am200)!important}
+.pg,.pc.pg{background:var(--g50)!important}

@@ -1,0 +1,69 @@
+/* SAR Labs website v3: light / dark theme (Diaa 2026-12-07: "make the website switchable light mode and dark mode ...
+   in SKINAYA most pages are black so it will automatically turn into the dark version"). PROPOSED.
+   Dark system, Brand Pack values only: ground Lab Black #131313, cards Graphite #2A2929, secondary Amethyst 800 #433A57,
+   text Lab White #EDEDEC, muted Amethyst 300 #BCB8C7, marks and accent text Amethyst 400 #A29DAF (7.1:1 on Lab Black).
+   Smoky Amethyst #342A48 stays as the signature surface (footer, key cards, closing cards) with Lab White text.
+   Light mode is untouched: everything here sits under html[data-theme="dark"]. */
+html[data-theme="dark"]{color-scheme:dark;
+  --black:#EDEDEC;--white:#131313;--graphite:#D1D0CE;--iron:#BCB8C7;--stone:#2A2929;--stone100:#131313;--g50:#131313;
+  --am50:#2A2929;--am100:#2A2929;--am200:#433A57;--am300:#BCB8C7;--am600:#BCB8C7;--am700:#BCB8C7;--am:#A29DAF}
+html[data-theme="dark"],html[data-theme="dark"] body{background:#131313!important;color:#EDEDEC}
+/* the signature surfaces keep Smoky Amethyst and their light-mode values inside */
+html[data-theme="dark"] :is(.ft,.btab,.q6-g li.key,.ccard.key a,.cgo a,.endc,.bt::before,.meet){--white:#EDEDEC;--black:#131313;--am:#342A48;--graphite:#2A2929;--iron:#5E5C59;--stone:#D1CCC4;--rule:#B7B7B5;--am50:#E8E6EE;--am100:#E8E6EE;--am200:#D4D1DC;--am300:#BCB8C7;--am600:#58506B;--am700:#58506B}
+/* the Smoky Amethyst number tile sits with the other dark tiles; its type stays light */
+html[data-theme="dark"] .t-am{--white:#EDEDEC}
+/* header */
+html[data-theme="dark"] .hdr{background:rgba(19,19,19,.86)!important;box-shadow:inset 0 0 0 1px rgba(237,237,236,.08)!important}
+html[data-theme="dark"] .hdr nav a:hover{background:#2A2929!important}
+/* SAR Labs and client logos: Lab White */
+html[data-theme="dark"] :is(.hdr .logo img,.bh img,.lb-tr img,.mnav .logo img){filter:brightness(0) invert(.93)!important}
+/* forms */
+html[data-theme="dark"] :is(.mform,.sf) :is(input,select,textarea){background:#131313!important;color:#EDEDEC!important;box-shadow:inset 0 0 0 1px rgba(237,237,236,.14)}
+html[data-theme="dark"] .reg li:hover{background:#2A2929!important}
+html[data-theme="dark"] .start5 *{border-color:rgba(237,237,236,.12)}
+html[data-theme="dark"] .packsec .h4try{background:rgba(67,58,87,.45)!important}
+html[data-theme="dark"] .packsec .dot[aria-checked="true"] i,html[data-theme="dark"] .packsec .dot.pick.on i{box-shadow:0 0 0 3px #2A2929,0 0 0 5px #EDEDEC!important}
+html[data-theme="dark"] .crumb a{color:#EDEDEC}
+
+/* theme switch: one round button in the header, a half-filled disc that turns over */
+.th-t{flex:none;position:relative;width:40px;height:40px;min-width:40px;border:0;border-radius:50%;padding:0;cursor:pointer;
+  background:var(--am200,#D4D1DC);color:var(--black,#131313);display:grid;place-items:center;transition:background-color .3s}
+.th-t:hover{background:var(--am100,#E8E6EE)}
+.th-t:focus-visible{outline:2px solid var(--black,#131313);outline-offset:3px}
+.th-t svg{width:18px;height:18px;display:block;transition:transform .7s cubic-bezier(.65,0,.35,1)}
+html[data-theme="dark"] .th-t svg{transform:rotate(180deg)}
+/* calm circular reveal from the switch (View Transitions; instant where unsupported or with reduced motion) */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+/* brand logos and the SKINAYA wordmark on dark tiles: Lab White */
+html[data-theme="dark"] :is(.lg img,img.cl,.sk-wm,img[src*="skinaya-wordmark"]){filter:brightness(0) invert(.93)!important}
+
+/* ===== Accent colour switch (Diaa 2026-12-08: "give me the choice to change the overall colour from purple to the green
+   or the blue of the brand colour"). PROPOSED. Values = approved OKLCH ramps (colour-system_v04/colour_math.py, APR-0189).
+   Purple = default (no attribute). Green = Olivine ramp, Blue = Dusty Steel ramp. Light tints map step for step (50-300);
+   the signature surface uses step 700 and the deep surface step 800, so Lab White text stays >= 6.3:1 and labels (step 300)
+   stay >= 5.4:1 on the deep surface. ===== */
+html[data-accent="ol"]{--am50:#EFF7E1;--am100:#E3ECD4;--am2:#CCD5BC;--am200:#CCD5BC;--am300:#B6BEA8;--am3:#B6BEA8;--am600:#6B6F64;--am700:#54564F;--am:#54564F;--am9:#3F403C}
+html[data-accent="st"]{--am50:#EAF5FF;--am100:#D6EBFE;--am2:#BED6EC;--am200:#BED6EC;--am300:#A3BED6;--am3:#A3BED6;--am600:#597085;--am700:#455868;--am:#455868;--am9:#34414E}
+html[data-accent="ol"] body{--am50:#EFF7E1;--am100:#E3ECD4;--am2:#CCD5BC;--am200:#CCD5BC;--am300:#B6BEA8;--am3:#B6BEA8;--am600:#6B6F64;--am700:#54564F;--am:#54564F;--am9:#3F403C}
+html[data-accent="st"] body{--am50:#EAF5FF;--am100:#D6EBFE;--am2:#BED6EC;--am200:#BED6EC;--am300:#A3BED6;--am3:#A3BED6;--am600:#597085;--am700:#455868;--am:#455868;--am9:#34414E}
+/* dark theme with an accent */
+html[data-theme="dark"][data-accent="ol"],html[data-theme="dark"][data-accent="ol"] body{--am50:#2A2929;--am100:#2A2929;--am200:#3F403C;--am300:#B6BEA8;--am600:#B6BEA8;--am700:#B6BEA8;--am:#9CA391}
+html[data-theme="dark"][data-accent="st"],html[data-theme="dark"][data-accent="st"] body{--am50:#2A2929;--am100:#2A2929;--am200:#34414E;--am300:#A3BED6;--am600:#A3BED6;--am700:#A3BED6;--am:#7A98B3}
+html[data-accent="ol"] :is(.ft,.btab,.q6-g li.key,.ccard.key a,.cgo a,.endc,.bt::before,.meet,.t-am){--am:#54564F;--am9:#3F403C;--am3:#B6BEA8;--am50:#E3ECD4;--am100:#E3ECD4;--am200:#CCD5BC;--am300:#B6BEA8;--am600:#54564F;--am700:#54564F}
+html[data-accent="st"] :is(.ft,.btab,.q6-g li.key,.ccard.key a,.cgo a,.endc,.bt::before,.meet,.t-am){--am:#455868;--am9:#34414E;--am3:#A3BED6;--am50:#D6EBFE;--am100:#D6EBFE;--am200:#BED6EC;--am300:#A3BED6;--am600:#455868;--am700:#455868}
+html[data-theme="dark"][data-accent="ol"] .packsec .h4try{background:rgba(63,64,60,.45)!important}
+html[data-theme="dark"][data-accent="st"] .packsec .h4try{background:rgba(52,65,78,.45)!important}
+
+/* the switch: three brand dots in one pill, next to the light/dark button */
+.ac-s{flex:none;display:flex;align-items:center;gap:2px;height:40px;padding:0 4px;border-radius:999px;background:var(--am100,#E8E6EE)}
+.ac-s button{width:32px;height:32px;min-width:32px;border:0;padding:0;border-radius:50%;background:transparent;cursor:pointer;display:grid;place-items:center}
+.ac-s button i{display:block;width:16px;height:16px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(19,19,19,.18);transition:transform .3s cubic-bezier(.4,0,.2,1),box-shadow .3s}
+.ac-s button[aria-pressed="true"] i{transform:scale(1.15);box-shadow:0 0 0 2px var(--white,#EDEDEC),0 0 0 3.5px var(--black,#131313)}
+.ac-s button:hover i{transform:scale(1.15)}
+.ac-s button:focus-visible{outline:2px solid var(--black,#131313);outline-offset:1px}
+@media (max-width:720px){.ac-s{height:36px}.ac-s button{width:28px;height:28px;min-width:28px}.ac-s button i{width:14px;height:14px}}
+/* hard-coded Amethyst tints in index.html, mapped to the same steps */
+html[data-accent="ol"] .packs .sm.w{fill:#CCD5BC}html[data-accent="st"] .packs .sm.w{fill:#BED6EC}
+html[data-accent="ol"] :is(.hq-dot::before,.q6-sq){background:#9CA391}html[data-accent="st"] :is(.hq-dot::before,.q6-sq){background:#7A98B3}
+html[data-accent="ol"] :is(.cgo .mono,.packsec h2 .t,.q6-g li.key .q6-i){color:#B6BEA8}html[data-accent="st"] :is(.cgo .mono,.packsec h2 .t,.q6-g li.key .q6-i){color:#A3BED6}
+html[data-accent="ol"] :is(.cgo .cl,.q6-g li.key .q6-t){color:#CCD5BC}html[data-accent="st"] :is(.cgo .cl,.q6-g li.key .q6-t){color:#BED6EC}

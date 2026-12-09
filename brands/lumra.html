@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en" data-auto-theme="light">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>/* r127 no dark mode */(function(){var d=document.documentElement;d.dataset.theme=d.getAttribute("data-auto-theme")||"light"})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>(v3_4) LUMRA, our own dermocosmetic house | Case study | SAR Labs</title>
+<meta name="description" content="LUMRA: a dermocosmetic house built at SAR Labs. One identity, eight collections and 26 products: identity, packaging in English and French, catalogue and online store.">
+<link rel="canonical" href="https://sarlabs.example/brands/lumra.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/lumra/fonts/Amulya-Light.otf" as="font" type="font/otf" crossorigin>
+<link rel="preload" href="../assets/lumra/fonts/Amulya-Bold.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="../assets/brand.css?v=r40">
+<link rel="stylesheet" href="../assets/v3.css?v=1">
+<style>
+/* LUMRA case (Diaa 2026-12-08: "design a case project for the LUMRA brand ... take the inspiration, the design and the animations
+   from the LUMRA website we designed"). Look, type and motion from site_v11 (APR-0120, the version on GitHub): ivory bezel,
+   Amulya light/bold contrast, micro rails, brand colours as section surfaces, giant collection names over the pack, curtain reveals,
+   the drawn symbol, the drifting icon band. Colours: LUMRA Brand Pack (approved). PROPOSED. */
+@font-face{font-family:Amulya;font-weight:300;font-display:swap;src:url(../assets/lumra/fonts/Amulya-Light.otf)}
+@font-face{font-family:Amulya;font-weight:400;font-display:swap;src:url(../assets/lumra/fonts/Amulya-Regular.otf)}
+@font-face{font-family:Amulya;font-weight:500;font-display:swap;src:url(../assets/lumra/fonts/Amulya-Medium.otf)}
+@font-face{font-family:Amulya;font-weight:700;font-display:swap;src:url(../assets/lumra/fonts/Amulya-Bold.otf)}
+.lu{--ivory:#F4F2E9;--olive:#3D4224;--dark:#282D01;--sage:#8A8F71;--mist:#E6E8DF;--ink2:#4A4E2E;--brown:#3C2019;
+  --ease:cubic-bezier(.65,.05,0,1);--soft:cubic-bezier(.215,.61,.355,1);--bez:10px}
+body{background:#F4F2E9}
+.wrap{max-width:1680px;margin-inline:auto;padding-inline:var(--m,clamp(16px,4vw,72px))}
+main{padding-top:96px}
+.lu .am{font-family:Amulya,Georgia,serif}
+.lu .micro{font-family:Amulya,Georgia,serif;font-weight:500;font-size:12px;line-height:18px;letter-spacing:.14em;text-transform:uppercase}
+.lu .disp{font-family:Amulya,Georgia,serif;font-weight:300;letter-spacing:-.035em;line-height:.92}
+.lu .disp b{font-weight:700;letter-spacing:-.045em}
+.crumb{color:#4A4E2E;margin:0 0 14px}.crumb a{color:#282D01;text-decoration:underline;text-underline-offset:3px}
+
+/* 1 hero: the LUMRA first screen, framed in its ivory bezel */
+.lh{position:relative;border-radius:26px;overflow:hidden;background:#1d1a12;color:var(--ivory);min-height:min(88vh,880px);display:flex;flex-direction:column;justify-content:space-between;isolation:isolate}
+.lh .ph{position:absolute;inset:0;z-index:-1}
+.lh .ph img{width:100%;height:100%;object-fit:cover;object-position:68% 40%;transform:scale(1.1);transition:transform 2.6s var(--soft)}
+.lh.in .ph img{transform:scale(1)}
+.lh .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(20,16,10,.72) 0%,rgba(20,16,10,.35) 42%,rgba(20,16,10,0) 64%)}
+.lh .rail{display:flex;justify-content:space-between;gap:16px;padding:clamp(20px,2.4vw,36px) clamp(22px,3vw,48px) 0;color:rgba(244,242,233,.86)}
+.lh .bot{padding:0 clamp(22px,3vw,48px) clamp(26px,3vw,48px);display:grid;gap:clamp(18px,2vw,28px)}
+.lh .wm{width:clamp(120px,11vw,170px);height:auto;fill:var(--ivory);opacity:0;transform:translateY(12px);transition:opacity .9s var(--soft) .2s,transform 1.1s var(--ease) .2s}
+.lh.in .wm{opacity:1;transform:none}
+.lh h1{font-size:clamp(54px,7.2vw,128px);margin:0}
+.lh h1 .w{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.lh h1 .w>span{display:inline-flex;align-items:center;gap:.16em;transform:translateY(108%);transition:transform 1.3s var(--ease) var(--d,0s)}
+.lh.in h1 .w>span{transform:none}
+.lh h1 .sym{width:.62em;height:.7em;flex:none}
+.lh .facts{display:flex;flex-wrap:wrap;gap:8px 28px;color:rgba(244,242,233,.86);opacity:0;transition:opacity 1s var(--soft) 1.1s}
+.lh.in .facts{opacity:1}
+
+/* the drawn symbol: U = the Vessel, L = the Guardian (outline, then fill), point = the Inner Light */
+.sym .ln{fill:none;stroke:currentColor;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.sym .fl{fill:currentColor;opacity:0}
+.sym .pt{fill:currentColor;transform-box:fill-box;transform-origin:50% 50%;transform:scale(0)}
+.on-draw .sym .ln{transition:stroke-dashoffset 1.5s var(--ease) var(--sd,0s)}
+.on-draw .sym .fl{transition:opacity .8s var(--soft) calc(var(--sd,0s) + 1.1s)}
+.on-draw .sym .pt{transition:transform .9s cubic-bezier(.34,1.56,.64,1) calc(var(--sd,0s) + 1.5s)}
+.on-draw.in .sym .ln{stroke-dashoffset:0}.on-draw.in .sym .fl{opacity:1}.on-draw.in .sym .pt{transform:scale(1)}
+
+/* 2 brief + facts */
+.lbr{padding-block:clamp(56px,6vw,110px) clamp(40px,4vw,72px);color:#282D01}
+.lbr .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,56px)}
+.lbr .lab{color:#4A4E2E;padding-top:.7em}
+.lbr h2{font-size:clamp(38px,4.4vw,80px);margin:0;max-width:16ch}
+.lbr .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,2.6vw,48px);margin-top:clamp(26px,3vw,48px)}
+.lbr .cols p{margin:0;font-family:Amulya,Georgia,serif;font-size:clamp(18px,1.35vw,21px);line-height:1.5;color:#4A4E2E}
+.lfacts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:clamp(36px,4vw,64px) 0 0}
+.lfacts div{padding:22px 24px 24px;border-radius:20px;background:#E6E8DF;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:170px}
+.lfacts dt{color:#4A4E2E}
+.lfacts dd{margin:0;font-family:Amulya,Georgia,serif;font-weight:300;font-size:clamp(56px,5.4vw,96px);line-height:.9;letter-spacing:-.05em;color:#282D01}
+.lfacts dd b{font-weight:700}
+.lfacts dd.tx{font-size:clamp(20px,1.6vw,26px);letter-spacing:-.01em;line-height:1.25;font-weight:400}
+
+/* 3 the symbol */
+.lsy{margin-inline:var(--bez);border-radius:26px;background:#3D4224;color:var(--ivory);padding:clamp(40px,5vw,96px) clamp(22px,4vw,72px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,80px);align-items:center}
+.lsy .big{width:min(78%,340px);aspect-ratio:232/264;justify-self:center}
+.lsy .big svg{width:100%;height:100%}
+.lsy .big .ln{stroke-width:1.6}
+.lsy h2{font-size:clamp(38px,4.2vw,76px);margin:14px 0 0}
+.lsy ol{list-style:none;margin:clamp(28px,3vw,48px) 0 0;padding:0;display:grid;gap:0}
+.lsy li{display:grid;grid-template-columns:110px 1fr;gap:20px;padding:18px 0;border-top:1px solid rgba(244,242,233,.22);font-family:Amulya,Georgia,serif;font-size:clamp(18px,1.3vw,21px);line-height:1.45}
+.lsy li b{font-weight:700}
+.lsy li .micro{color:rgba(244,242,233,.7);padding-top:3px}
+.lsy .lab{color:rgba(244,242,233,.78)}
+
+/* 4 collections: giant name over the pack, one brand surface per collection (pinned) */
+.lsq{position:relative;height:calc(var(--n,8) * 72vh + 100vh);margin-top:clamp(40px,4vw,72px)}
+.lsq .stage{position:sticky;top:0;height:100vh;padding:86px var(--bez) var(--bez)}
+.lsq .fr{position:relative;height:100%;border-radius:26px;overflow:hidden;background:var(--bg,#3D4224);color:var(--tx,#F4F2E9);transition:background .9s var(--soft),color .6s var(--soft)}
+.lsq .rail{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;padding:clamp(18px,2vw,30px) clamp(22px,3vw,44px);z-index:4}
+.lsq .bic{position:absolute;inset:auto -6% -14% auto;width:min(62vw,860px);aspect-ratio:1;opacity:0;transition:opacity 1s var(--soft);-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:currentColor}
+.lsq .bic.on{opacity:.07}
+.lsq .gn{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);margin:0;text-align:center;z-index:1;pointer-events:none}
+.lsq .gn .ln{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);overflow:hidden;line-height:1.04;padding:.02em 0 .1em}
+.lsq .gn .ln>span{display:inline-block;font-family:Amulya,Georgia,serif;font-weight:700;letter-spacing:-.045em;white-space:nowrap;color:var(--nk,currentColor);transform:translateY(110%);transition:transform 1.1s var(--ease)}
+.lsq .gn .ln.on>span{transform:none}
+.lsq .gn .ln.out>span{transform:translateY(-110%)}
+.lsq .card{position:absolute;left:50%;top:50%;width:clamp(180px,17vw,290px);aspect-ratio:4/5;transform:translate(-50%,-50%);border-radius:18px;overflow:hidden;z-index:2;box-shadow:0 30px 60px -30px rgba(0,0,0,.45)}
+.lsq .card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.1s var(--ease)}
+.lsq .card img.on{clip-path:inset(0 0 0 0);z-index:1}
+.lsq .card img.was{clip-path:inset(0 0 0 0);z-index:0}
+.lsq .top,.lsq .bt{position:absolute;left:50%;transform:translateX(-50%);text-align:center;z-index:3;width:min(92%,560px)}
+.lsq .top{top:calc(50% - clamp(180px,17vw,290px)*.625 - 82px)}
+.lsq .bt{top:calc(50% + clamp(180px,17vw,290px)*.625 + 22px)}
+.lsq .si{width:34px;height:44px;margin:0 auto 10px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;background:currentColor}
+.lsq .sw{position:relative;min-height:1.5em}
+.lsq .sw>*{position:absolute;left:0;right:0;margin:0;opacity:0;transform:translateY(10px);transition:opacity .6s var(--soft),transform .8s var(--ease)}
+.lsq .sw>.on{position:relative;opacity:1;transform:none}
+.lsq .hd{font-family:Amulya,Georgia,serif;font-size:clamp(16px,1.2vw,19px);line-height:1.4}
+.lsq .ct{margin-top:8px;opacity:.86}
+.lsq .dots{display:flex;justify-content:center;gap:12px;margin-top:18px}
+.lsq .dots i{width:16px;height:20px;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-position:center;background:currentColor;opacity:.35;transition:opacity .4s,transform .5s var(--ease)}
+.lsq .dots i.on{opacity:1;transform:scale(1.15)}
+
+/* 5 icon band: eight collection icons in three rows drifting in opposite directions */
+.lib{margin:var(--bez);border-radius:26px;background:#282D01;padding:clamp(36px,4vw,64px) 0;overflow:hidden;display:grid;gap:clamp(24px,2.4vw,38px)}
+.lib .ibr{display:flex;gap:clamp(40px,4.4vw,80px);width:max-content;animation:lib 60s linear infinite}
+.lib .ibr:nth-child(2){animation-direction:reverse;animation-duration:72s}
+.lib .ibr:nth-child(3){animation-duration:84s}
+.lib .ibr i{width:clamp(26px,2.4vw,38px);height:clamp(32px,3vw,48px);flex:none;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;mask-position:center;background:#8A8F71}
+@keyframes lib{to{transform:translateX(-50%)}}
+.lib-cap{display:flex;justify-content:space-between;gap:16px;padding:0 clamp(22px,3vw,44px);color:rgba(244,242,233,.7)}
+
+/* 6 photography: curtain reveal + parallax */
+.lph{padding-block:clamp(56px,6vw,110px) clamp(24px,3vw,48px);color:#282D01}
+.lph .g{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,56px);margin-bottom:clamp(26px,3vw,48px)}
+.lph .lab{color:#4A4E2E;padding-top:.7em}
+.lph h2{font-size:clamp(38px,4.4vw,80px);margin:0;max-width:17ch}
+.lph .grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:10px}
+.lph figure{margin:0;position:relative;overflow:hidden;border-radius:20px;background:#E6E8DF;aspect-ratio:1672/941}
+.lph figure img{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path 1.2s var(--ease);will-change:transform}
+.lph figure.in img{clip-path:inset(0)}
+.lph figure:nth-child(1){grid-column:1/8}.lph figure:nth-child(2){grid-column:8/13;aspect-ratio:auto}
+.lph figure:nth-child(3){grid-column:1/5;aspect-ratio:auto}.lph figure:nth-child(4){grid-column:5/13}
+.lph figure:nth-child(5){grid-column:1/7}.lph figure:nth-child(6){grid-column:7/13}
+.lph figcaption{position:absolute;left:14px;bottom:12px;z-index:2;color:#F4F2E9;text-shadow:none;background:rgba(40,45,1,.55);padding:4px 10px;border-radius:999px;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+
+/* 7 the store: the site scrolls inside its browser frame as the page scrolls */
+.lst{padding-block:clamp(40px,5vw,96px);color:#282D01}
+.lst .in2{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,56px);align-items:start}
+.lst .side{position:sticky;top:120px}
+.lst .lab{color:#4A4E2E}
+.lst h2{font-size:clamp(38px,4.4vw,80px);margin:14px 0 0}
+.lst ul{list-style:none;margin:clamp(22px,2.6vw,40px) 0 0;padding:0}
+.lst li{font-family:Amulya,Georgia,serif;font-size:clamp(17px,1.25vw,20px);line-height:1.45;color:#4A4E2E;padding:14px 0;border-top:1px solid rgba(40,45,1,.14);display:grid;grid-template-columns:46px 1fr}
+.lst li .micro{color:#282D01}
+.bw{border-radius:20px;background:#282D01;padding:0 10px 10px;box-shadow:0 40px 80px -50px rgba(40,45,1,.6)}
+.bw .bar{display:flex;align-items:center;gap:8px;height:44px;padding:0 8px;color:rgba(244,242,233,.7)}
+.bw .bar i{width:10px;height:10px;border-radius:50%;background:rgba(244,242,233,.28)}
+.bw .bar span{margin-left:12px}
+.bw .vp{position:relative;border-radius:12px;overflow:hidden;aspect-ratio:16/10;background:#F4F2E9}
+.bw .vp img{position:absolute;left:0;top:0;width:100%;height:auto;will-change:transform}
+
+.cred{margin:16px 0 0;color:#4A4E2E}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sk-end{padding-block:clamp(40px,5vw,96px) clamp(64px,7vw,120px)}
+.endc{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap;padding:clamp(28px,3vw,48px);border-radius:28px;background:var(--am);color:var(--white)}
+.endc h2{margin:0;font-weight:600;font-size:clamp(32px,3.6vw,60px);letter-spacing:-.04em}
+.endc .cta{background:var(--white)!important;color:var(--black)!important}.endc .cta i{background:var(--black)!important}.endc .cta i::before{border-color:var(--white)!important}
+.bnav2{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(28px,3vw,48px)}
+.bnav2 a{display:flex;flex-direction:column;gap:4px;min-height:44px;color:#4A4E2E}
+.bnav2 a b{font-size:clamp(22px,2vw,32px);font-weight:600;letter-spacing:-.02em;color:var(--black)}
+.bnav2 a:last-child{text-align:right}
+.bnav2 a:hover b{text-decoration:underline;text-underline-offset:4px}
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--soft) var(--d,0ms),transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .lbr .g,.lph .g,.lst .in2,.lsy{grid-template-columns:1fr}
+  .lbr .cols{grid-template-columns:1fr}
+  .lfacts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lfacts div{min-height:130px}
+  .lh{min-height:min(84svh,760px)}
+  .lh .ph img{object-position:74% 40%}
+  .lh .ph::after{background:linear-gradient(0deg,rgba(20,16,10,.8) 0%,rgba(20,16,10,.3) 55%,rgba(20,16,10,.1) 100%)}
+  .lsy .big{width:min(70%,300px)}
+  .lsy li{grid-template-columns:84px 1fr}
+  .lsq .stage{padding-top:76px}
+  .lsq .card{width:clamp(150px,44vw,220px)}
+  .lsq .top{top:calc(50% - clamp(150px,44vw,220px)*.625 - 74px)}
+  .lsq .bt{top:calc(50% + clamp(150px,44vw,220px)*.625 + 18px)}
+  /* phone: as on the LUMRA site, the whole name sits above the pack, the line and icon above the name */
+  .lsq .gn{top:calc(50% - clamp(150px,44vw,220px)*.625 - 34px)}
+  .lsq .top{top:calc(50% - clamp(150px,44vw,220px)*.625 - 158px)}
+  .lph .grid figure{grid-column:1/-1!important;aspect-ratio:1672/941!important}
+  .lst .side{position:static}
+}
+@media (prefers-reduced-motion:reduce){
+  html.js .rv{opacity:1;transform:none}
+  .lh h1 .w>span,.lh .wm,.lh .facts{transform:none!important;opacity:1!important;transition:none!important}
+  .lh .ph img{transform:none!important}
+  .sym .ln{stroke-dashoffset:0}.sym .fl{opacity:1}.sym .pt{transform:none}
+  .lsq .gn .ln>span,.lsq .card img,.lsq .sw>*{transition:none!important}
+  .lph figure img{clip-path:none!important;transform:none!important}
+  .lib .ibr{animation:none}
+}
+/* r145 QA 2026-12-09 (reviewer: hero type over the bottle label at 390 = 1.0:1; "EN · FR on pack" over bright photo 2.69:1;
+   collection captions 4.15-4.26:1). Desktop: facts wrap inside the dark left side. Captions: deeper olive ground.
+   Phone: the photo stands on its own and the words sit below it on the house's dark ground, nothing printed over the pack. */
+.lh .facts{max-width:min(520px,46%)}
+.lph figcaption{background:rgba(40,45,1,.82)}
+@media (max-width:760px){
+  .lh{min-height:0;justify-content:flex-start}
+  .lh .ph{position:relative;inset:auto;z-index:0;height:min(62svh,520px);overflow:hidden}
+  .lh .ph::after{background:linear-gradient(0deg,#1d1a12 0%,rgba(29,26,18,0) 22%)}
+  .lh .rail{padding-top:18px}
+  .lh .bot{padding-top:18px}
+  .lh .facts{max-width:none}
+}
+</style>
+<link rel="stylesheet" href="../assets/theme.css?v=4">
+<script src="../assets/theme.js?v=3" defer></script>
+<link rel="stylesheet" href="../assets/cs2.css?v=13">
+<link rel="stylesheet" href="../assets/hdr_folder.css?v=r140c">
+</head>
+<body>
+
+<header class="hdr"><a class="logo" href="../index.html" aria-label="SAR Labs home"><img src="../assets/logo/sarlabs_logo_horizontal-1line_lab-black.svg" alt="" width="151" height="20"></a>
+<nav aria-label="Main"><a href="../brands.html">Our brands</a><a href="../index.html#ways">Ways in</a><a href="../index.html#how">How we work</a><a href="../index.html#quality">Quality</a></nav>
+<a class="cta" href="../index.html#start">Book a meeting <i aria-hidden="true"></i></a></header>
+<main class="lu">
+
+<section aria-labelledby="lh-h">
+  <div class="wrap">
+    <p class="mono crumb"><a href="../brands.html">All brands</a> · Our own brand · Case study</p>
+    <div class="lh on-draw" id="lh">
+      <div class="ph"><img src="../assets/lumra/img/hero_model_2560.webp" srcset="../assets/lumra/img/hero_model_900.webp 900w, ../assets/lumra/img/hero_model_2560.webp 2560w" sizes="(max-width:1680px) 100vw, 1680px" alt="LUMRA campaign: a woman with natural skin holds the Cica Recovery Serum" width="2560" height="1429" fetchpriority="high"></div>
+      <div class="rail micro"><span>(Case) A dermocosmetic house</span><span>Skin · Scalp · Hair</span></div>
+      <div class="bot">
+        <svg class="wm" viewBox="236.253 523.165 607.494 126.058" role="img" aria-label="LUMRA"><path d="M236.253 647.225 L236.253 523.165 L255.071 523.165 L255.071 631.904 L306.191 631.904 L306.191 647.225 Z"/><path d="M424.259 599.599 C424.259 631.239 405.108 649.223 374.800 649.223 C344.161 649.223 326.009 632.738 326.009 600.598 L326.009 523.165 L344.826 523.165 L344.826 596.601 C344.826 621.581 356.152 632.903 374.969 632.903 C393.785 632.903 405.942 620.581 405.942 597.101 L405.942 523.165 L424.259 523.165 Z"/><path d="M516.684 644.060 L476.886 557.968 L474.554 647.225 L457.735 647.225 L462.063 523.165 L479.216 523.165 L523.679 619.914 L568.139 523.165 L584.791 523.165 L589.122 647.225 L571.136 647.225 L568.806 558.967 L529.340 644.060 Z"/><path d="M642.581 538.152 L642.581 585.278 L657.901 585.278 C677.551 585.278 686.710 577.118 686.710 561.798 C686.710 546.978 677.551 538.152 659.068 538.152 L642.581 538.152 M623.764 647.225 L623.764 523.165 L659.068 523.165 C690.041 523.165 706.026 536.321 706.026 560.966 C706.026 578.117 697.533 590.440 681.382 596.268 L693.039 614.919 C701.364 627.741 709.358 634.069 720.515 634.069 L723.678 634.069 L723.678 647.225 C720.515 648.057 716.352 648.724 712.521 648.724 C701.364 648.724 690.207 643.395 681.382 628.907 L663.565 599.599 C661.898 599.766 659.899 599.766 658.069 599.766 L642.581 599.766 L642.581 647.225 Z"/><path d="M809.277 601.930 L788.961 542.814 L768.646 601.930 Z M734.175 647.225 L778.803 523.165 L799.285 523.165 L843.747 647.225 L824.762 647.225 L814.439 617.251 L763.316 617.251 L752.992 647.225 Z"/></svg>
+        <h1 class="disp" id="lh-h"><span class="w"><span style="--d:.15s">Protected</span></span><span class="w"><span style="--d:.3s"><svg class="sym" viewBox="417.577 192.667 232.194 263.772" aria-hidden="true">
+          <path class="fl" d="M593.487 339.785 L593.487 340.343 C593.487 350.743 590.828 360.521 586.159 369.041 C576.000 387.582 556.307 400.155 533.674 400.155 C511.041 400.155 491.348 387.582 481.188 369.041 L421.155 369.041 C433.930 419.279 479.461 456.439 533.674 456.439 C587.887 456.439 633.418 419.279 646.193 369.041 C648.527 359.862 649.771 350.248 649.771 340.343 L649.771 339.785 L649.771 286.845 L593.487 286.845 L593.487 339.785 Z"/><path class="fl" d="M452.685 192.667 C433.296 192.667 417.577 208.385 417.577 227.774 L417.577 248.997 L417.577 280.274 L417.577 332.726 L473.861 332.726 L473.861 280.274 L473.861 260.676 C473.861 254.226 479.090 248.997 485.540 248.997 L593.487 248.997 L649.771 248.997 L649.771 192.667 L452.685 192.667 Z"/>
+          <path class="ln" pathLength="1" d="M593.487 339.785 L593.487 340.343 C593.487 350.743 590.828 360.521 586.159 369.041 C576.000 387.582 556.307 400.155 533.674 400.155 C511.041 400.155 491.348 387.582 481.188 369.041 L421.155 369.041 C433.930 419.279 479.461 456.439 533.674 456.439 C587.887 456.439 633.418 419.279 646.193 369.041 C648.527 359.862 649.771 350.248 649.771 340.343 L649.771 339.785 L649.771 286.845 L593.487 286.845 L593.487 339.785 Z"/><path class="ln" pathLength="1" d="M452.685 192.667 C433.296 192.667 417.577 208.385 417.577 227.774 L417.577 248.997 L417.577 280.274 L417.577 332.726 L473.861 332.726 L473.861 280.274 L473.861 260.676 C473.861 254.226 479.090 248.997 485.540 248.997 L593.487 248.997 L649.771 248.997 L649.771 192.667 L452.685 192.667 Z"/>
+          <path class="pt" d="M533.674 364.789 L533.674 364.789 C553.166 364.789 568.967 348.988 568.967 329.496 L568.967 287.030 L498.381 287.030 L498.381 329.496 C498.381 348.988 514.182 364.789 533.674 364.789 Z"/>
+        </svg><b>inner</b></span></span><span class="w"><span style="--d:.45s">radiance.</span></span></h1>
+        <p class="facts micro"><span>Our own brand, made at SAR Labs</span><span>8 collections</span><span>26 products</span><span>EN · FR on pack</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lbr" aria-labelledby="lbr-h">
+  <div class="wrap">
+    <div class="g rv">
+      <p class="lab micro">(01) The brief</p>
+      <div>
+        <h2 class="disp" id="lbr-h">One identity, <b>eight collections.</b></h2>
+        <div class="cols">
+          <p>Radiance already exists within the skin. Care protects it, restores it and reveals it. LUMRA is our own dermocosmetic house, built on serious, precise care and quiet luxury.</p>
+          <p>Built from zero at SAR Labs: the name and the symbol, eight collection icons, packaging for 26 products in English and French, the product photography, the printed catalogue and the online store.</p>
+        </div>
+      </div>
+    </div>
+    <dl class="lfacts rv" style="--d:120ms"><div><dt class="micro">Collections</dt><dd><b class="cn" data-to="8">0</b></dd></div><div><dt class="micro">Products</dt><dd><b class="cn" data-to="26">0</b></dd></div><div><dt class="micro">Languages on pack</dt><dd><b class="cn" data-to="2">0</b></dd></div><div><dt class="micro">Scope</dt><dd class="tx">Identity · Packaging · Photography · Catalogue · Store</dd></div></dl>
+  </div>
+</section>
+
+<section aria-labelledby="lsy-h">
+  <div class="lsy on-draw" id="lsy">
+    <div class="big sym" style="--sd:.2s"><svg viewBox="417.577 192.667 232.194 263.772" role="img" aria-label="The LUMRA symbol">
+          <path class="fl" d="M593.487 339.785 L593.487 340.343 C593.487 350.743 590.828 360.521 586.159 369.041 C576.000 387.582 556.307 400.155 533.674 400.155 C511.041 400.155 491.348 387.582 481.188 369.041 L421.155 369.041 C433.930 419.279 479.461 456.439 533.674 456.439 C587.887 456.439 633.418 419.279 646.193 369.041 C648.527 359.862 649.771 350.248 649.771 340.343 L649.771 339.785 L649.771 286.845 L593.487 286.845 L593.487 339.785 Z"/><path class="fl" d="M452.685 192.667 C433.296 192.667 417.577 208.385 417.577 227.774 L417.577 248.997 L417.577 280.274 L417.577 332.726 L473.861 332.726 L473.861 280.274 L473.861 260.676 C473.861 254.226 479.090 248.997 485.540 248.997 L593.487 248.997 L649.771 248.997 L649.771 192.667 L452.685 192.667 Z"/>
+          <path class="ln" pathLength="1" d="M593.487 339.785 L593.487 340.343 C593.487 350.743 590.828 360.521 586.159 369.041 C576.000 387.582 556.307 400.155 533.674 400.155 C511.041 400.155 491.348 387.582 481.188 369.041 L421.155 369.041 C433.930 419.279 479.461 456.439 533.674 456.439 C587.887 456.439 633.418 419.279 646.193 369.041 C648.527 359.862 649.771 350.248 649.771 340.343 L649.771 339.785 L649.771 286.845 L593.487 286.845 L593.487 339.785 Z"/><path class="ln" pathLength="1" d="M452.685 192.667 C433.296 192.667 417.577 208.385 417.577 227.774 L417.577 248.997 L417.577 280.274 L417.577 332.726 L473.861 332.726 L473.861 280.274 L473.861 260.676 C473.861 254.226 479.090 248.997 485.540 248.997 L593.487 248.997 L649.771 248.997 L649.771 192.667 L452.685 192.667 Z"/>
+          <path class="pt" d="M533.674 364.789 L533.674 364.789 C553.166 364.789 568.967 348.988 568.967 329.496 L568.967 287.030 L498.381 287.030 L498.381 329.496 C498.381 348.988 514.182 364.789 533.674 364.789 Z"/>
+        </svg></div>
+    <div>
+      <p class="lab micro">(02) The symbol</p>
+      <h2 class="disp" id="lsy-h">Protection that <b>holds the light.</b></h2>
+      <ol>
+        <li><span class="micro">L</span><span><b>The Guardian.</b> Protection, precision and trust.</span></li>
+        <li><span class="micro">U</span><span><b>The Vessel.</b> Care, balance and support.</span></li>
+        <li><span class="micro">Centre</span><span><b>The Inner Light.</b> The radiance the care protects.</span></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="lsq" id="lsq" aria-label="The eight LUMRA collections" style="--n:8">
+  <div class="stage">
+    <div class="fr" id="lsqFr">
+      <div class="rail micro"><span>(03) Collections</span><span id="lsqN">01 / 08</span></div>
+      <div class="bic" id="lsqBic" aria-hidden="true"></div>
+      <div class="gn" id="lsqGn" aria-hidden="true"></div>
+      <div class="top"><div class="si" id="lsqSi" aria-hidden="true"></div><div class="sw hd" id="lsqHd"></div></div>
+      <div class="card" id="lsqCard"></div>
+      <div class="bt"><div class="sw micro ct" id="lsqCt"></div><div class="dots" id="lsqDots" aria-hidden="true"></div></div>
+      <ul class="vh" id="lsqList"></ul>
+    </div>
+  </div>
+</section>
+
+<div class="lib" aria-hidden="true" id="lib"></div>
+
+<section class="lph" aria-labelledby="lph-h">
+  <div class="wrap">
+    <div class="g rv">
+      <p class="lab micro">(04) Photography</p>
+      <h2 class="disp" id="lph-h">One pack, <b>on natural matter.</b></h2>
+    </div>
+    <div class="grid">
+      <figure><img src="../assets/lumra/img/AD03_land_1672.webp" alt="LUMRA Eye Revive Serum on a mossy stump" loading="lazy" width="1672" height="941"><figcaption class="micro">Active Drops</figcaption></figure>
+      <figure><img src="../assets/lumra/img/BB02_land_1672.webp" alt="LUMRA Lamellar Barrier Cream on driftwood and stone" loading="lazy" width="1672" height="941"><figcaption class="micro">Biome Balance</figcaption></figure>
+      <figure><img src="../assets/lumra/img/LT01_land_1672.webp" alt="LUMRA Luminous Tone serum still life" loading="lazy" width="1672" height="941"><figcaption class="micro">Luminous Tone</figcaption></figure>
+      <figure><img src="../assets/lumra/img/SV01_land_1672.webp" alt="LUMRA Solar Veil cream still life" loading="lazy" width="1672" height="941"><figcaption class="micro">Solar Veil</figcaption></figure>
+      <figure><img src="../assets/lumra/img/RR02_land_1672.webp" alt="LUMRA Root Ritual hair care still life" loading="lazy" width="1672" height="941"><figcaption class="micro">Root Ritual</figcaption></figure>
+      <figure><img src="../assets/lumra/img/CV01_land_1672.webp" alt="LUMRA Calm Veil still life" loading="lazy" width="1672" height="941"><figcaption class="micro">Calm Veil</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="lst" id="lst" aria-labelledby="lst-h">
+  <div class="wrap">
+    <div class="in2">
+      <div class="side rv">
+        <p class="lab micro">(05) The store</p>
+        <h2 class="disp" id="lst-h">We built <b>its store, too.</b></h2>
+        <ul>
+          <li><span class="micro">01</span><span>Eight heroes, one per collection, and every product with its own page.</span></li>
+          <li><span class="micro">02</span><span>A routine finder in three questions.</span></li>
+          <li><span class="micro">03</span><span>The same giant names, colours and icons as the packs.</span></li>
+        </ul>
+      </div>
+      <div class="bw rv" style="--d:120ms"><div class="bar micro" aria-hidden="true"><i></i><i></i><i></i><span>LUMRA · online store</span></div><div class="vp" id="lstVp"><img src="../assets/lumra/img/store_screens_960.webp" alt="The LUMRA online store, screen by screen: hero, selection, concerns, routine finder, brand story and the collections" width="960" height="6600" loading="lazy" id="lstImg"></div></div>
+    </div>
+    <p class="mono cred">Creative direction, identity, packaging, photography direction and store design: Diaa Shehab, at SAR Labs.</p>
+  </div>
+</section>
+
+<section class="sk-end">
+  <div class="wrap"><div class="ek rv"><div class="bk-band" aria-hidden="true"><span class="bk-label mono">Nº 09 · Yours</span></div><div class="bk-tab" aria-hidden="true"><b>Your file</b><span class="mono">Opens at the first meeting</span><span class="slope"></span></div><div class="bk-face" aria-hidden="true"></div><div class="ek-in"><h2>Build your brand with us.</h2><a class="cta big" href="../index.html#start">Book a meeting<i aria-hidden="true"></i></a></div></div>
+<style>/* r115 Diaa: "make this part design as we did in the brands page": the end card is the brands page's folder card (moving brand-gradient band,
+   Lab Black tab with the S-slope, Lab Black face), and the footer is Lab Black and short, as on brands.html */
+.ek{--top:70px;--st:62px;--tw:38%;--sl:64px;position:relative;border-radius:28px;overflow:hidden;min-height:340px;isolation:isolate;color:#EDEDEC}
+.ek .bk-band{position:absolute;inset:0 0 auto 0;height:calc(var(--top) + var(--st) + 40px);background:url("../assets/sarlabs_gradient_band_norust_2400x800_v04.jpg") 0% 50%/260% auto no-repeat;animation:ekband 40s ease-in-out infinite alternate}
+@keyframes ekband{to{background-position:100% 50%}}
+.ek .bk-label{position:absolute;top:22px;right:28px;color:#131313;font-size:12px;letter-spacing:.06em}
+.ek .bk-tab{position:absolute;left:0;top:var(--top);width:var(--tw);height:calc(var(--st) + 2px);background:#131313;border-radius:28px 0 0 0;z-index:2;display:flex;align-items:center;gap:14px;padding:0 30px}
+.ek .bk-tab b{font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:clamp(16px,1.25vw,19px);letter-spacing:-.01em}
+.ek .bk-tab .mono{font-size:12px;color:#B7B7B5;letter-spacing:.06em}
+.ek .slope{position:absolute;top:0;left:100%;width:var(--sl);height:100%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23131313'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.ek .bk-face{position:absolute;left:0;right:0;bottom:0;top:calc(var(--top) + var(--st));background:#131313;border-radius:0 28px 28px 28px;z-index:1}
+.ek-in{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:calc(var(--top) + var(--st) + 40px) clamp(26px,3vw,52px) clamp(28px,3vw,44px)}
+.ek h2{margin:0;font-family:Geist,system-ui,sans-serif;font-weight:600;font-size:clamp(40px,4.6vw,84px);line-height:.95;letter-spacing:-.045em;color:#EDEDEC}
+.ek .cta{background:#EDEDEC!important;color:#131313!important}.ek .cta i{background:#131313!important}.ek .cta i::before{border-color:#EDEDEC!important}
+html body .ft{background:#131313!important}
+.ft{color:#EDEDEC;padding-block:18px!important;min-height:0!important}.ft .wrap{padding-block:0!important}.ft a{color:#EDEDEC}
+@media (max-width:900px){.ek{--tw:64%;--sl:48px}.ek .bk-tab .mono{display:none}}
+@media (prefers-reduced-motion:reduce){.ek .bk-band{animation:none}}
+</style>
+  <nav class="bnav2" aria-label="More brands"><a href="skinaya.html"><span class="mono">Other case</span><b>SKINAYA</b></a><a href="../brands.html"><span class="mono">Back to</span><b>All brands</b></a></nav></div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">© 2026 SAR Labs · Pendik, Istanbul · <a href="tel:+902162662617">+90 216 266 26 17</a></div></footer>
+<script>
+document.documentElement.classList.add('js');
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+/* collections: surfaces from the LUMRA site (SURF table, Diaa 2026-11-11) */
+const LINES=[{"name": "Active Drops", "slug": "active-drops", "headline_en": "Seven serums. Seven hero actives. One precise ritual.", "surface": "#3C2019", "count": 7, "photo": "../assets/lumra/img/active-drops_1400.webp", "alt": "Eye Revive Serum on a mossy wood stump against an olive wall", "icon": "../assets/lumra/svg/LUMRA_icon_Active-Drops_ivory.svg"}, {"name": "Age Aura", "slug": "age-aura", "headline_en": "Youth, revealed with care.", "surface": "#5F2B1D", "count": 2, "photo": "../assets/lumra/img/age-aura_1400.webp", "alt": "Age Renewal Day Cream SPF 30+ on a stone plinth with driftwood and a dried rose, mauve wall", "icon": "../assets/lumra/svg/LUMRA_icon_Age-Aura_ivory.svg"}, {"name": "Biome Balance", "slug": "biome-balance", "headline_en": "A strong barrier is the first act of care.", "surface": "#3D4224", "count": 2, "photo": "../assets/lumra/img/biome-balance_1400.webp", "alt": "Barrier Cleansing Foam on a dark river stone with driftwood, slate wall", "icon": "../assets/lumra/svg/LUMRA_icon_Biome-Balance_ivory.svg"}, {"name": "Calm Veil", "slug": "calm-veil", "headline_en": "Sensitive skin, handled gently.", "surface": "#3D4224", "count": 3, "photo": "../assets/lumra/img/calm-veil_1400.webp", "alt": "Comfort Micellar Water on a stone plinth with a branch and pink blossom, pink wall", "icon": "../assets/lumra/svg/LUMRA_icon_Calm-Veil_ivory.svg"}, {"name": "Clear Balance", "slug": "clear-balance", "headline_en": "Clear skin starts with balance.", "surface": "#282D01", "count": 3, "photo": "../assets/lumra/img/clear-balance_1400.webp", "alt": "Renewing Gel Cleanser on a stone plinth with leaves, sage wall", "icon": "../assets/lumra/svg/LUMRA_icon_Clear-Balance_ivory.svg"}, {"name": "Luminous Tone", "slug": "luminous-tone", "headline_en": "Even tone. Even light.", "surface": "#725149", "count": 4, "photo": "../assets/lumra/img/luminous-tone_1400.webp", "alt": "Rice Bran Toner on driftwood with dried grasses, sand wall in sunlight", "icon": "../assets/lumra/svg/LUMRA_icon_Luminous-Tone_ivory.svg"}, {"name": "Root Ritual", "slug": "root-ritual", "headline_en": "Healthy hair begins at the root.", "surface": "#282D01", "count": 3, "photo": "../assets/lumra/img/root-ritual_1400.webp", "alt": "Anti-Hair Loss Shampoo For Dry & Damaged Hair on a terracotta plinth with driftwood and wheat", "icon": "../assets/lumra/svg/LUMRA_icon_Root-Ritual_ivory.svg"}, {"name": "Solar Veil", "slug": "solar-veil", "headline_en": "Protection that feels like skincare.", "surface": "#5F2B1D", "count": 2, "photo": "../assets/lumra/img/solar-veil_1400.webp", "alt": "Comfort Shield Cream SPF 50+ on a stone plinth with a red blossom, terracotta wall", "icon": "../assets/lumra/svg/LUMRA_icon_Solar-Veil_ivory.svg"}];
+const SURF={'Active Drops':['#3D4224','#F4F2E9'],'Age Aura':['#743337','#F4F2E9'],'Biome Balance':['#F4F2E9','#283654'],'Calm Veil':['#A3615E','#FFFFFF'],
+  'Clear Balance':['#282D01','#F4F2E9'],'Luminous Tone':['#94402F','#F4F2E9'],'Root Ritual':['#725149','#F4F2E9'],'Solar Veil':['#5F2B1D','#F4F2E9']};
+const mask=u=>`-webkit-mask-image:url(${u});mask-image:url(${u})`;
+const fr=$('#lsqFr'),gn=$('#lsqGn'),card=$('#lsqCard'),hd=$('#lsqHd'),ct=$('#lsqCt'),dots=$('#lsqDots');
+gn.innerHTML=LINES.map((l,i)=>`<span class="ln${i?'':' on'}"><span>${l.name}</span></span>`).join('');
+card.innerHTML=LINES.map((l,i)=>`<img class="${i?'':'on'}" src="${l.photo}" alt="${l.alt.replace(/"/g,'&quot;')}" loading="${i?'lazy':'eager'}">`).join('');
+hd.innerHTML=LINES.map((l,i)=>`<p class="${i?'':'on'}">${l.headline_en}</p>`).join('');
+ct.innerHTML=LINES.map((l,i)=>`<p class="${i?'':'on'}">${l.name} · ${l.count} product${l.count>1?'s':''}</p>`).join('');
+dots.innerHTML=LINES.map((l,i)=>`<i class="${i?'':'on'}" style="${mask(l.icon)}"></i>`).join('');
+$('#lsqList').innerHTML=LINES.map(l=>`<li>${l.name}: ${l.headline_en} ${l.count} products.</li>`).join('');
+const fit=()=>{const W=fr.clientWidth*(innerWidth<=860?.9:.94);gn.querySelectorAll('.ln>span').forEach(s=>{s.style.fontSize='100px';s.style.fontSize=(100*W/s.getBoundingClientRect().width).toFixed(1)+'px';});};
+fit();if(document.fonts)document.fonts.ready.then(fit);addEventListener('resize',fit);
+let cur=-1;
+const setLine=i=>{if(i===cur)return;const prev=cur;cur=i;const l=LINES[i],s=SURF[l.name];
+  fr.style.setProperty('--bg',s[0]);fr.style.setProperty('--tx',s[1]);fr.style.setProperty('--nk',s[1]);
+  $('#lsqN').textContent=String(i+1).padStart(2,'0')+' / '+String(LINES.length).padStart(2,'0');
+  $('#lsqBic').setAttribute('style',mask(l.icon));$('#lsqBic').classList.add('on');$('#lsqSi').setAttribute('style',mask(l.icon));
+  [...gn.children].forEach((e,k)=>{e.classList.toggle('on',k===i);e.classList.toggle('out',prev>=0&&k===prev&&k!==i);if(k!==i&&k!==prev)e.classList.remove('out');});
+  [...card.children].forEach((e,k)=>{e.classList.toggle('was',k===prev);e.classList.toggle('on',k===i);});
+  [hd,ct,dots].forEach(g=>[...g.children].forEach((e,k)=>e.classList.toggle('on',k===i)));};
+setLine(0);
+const seq=$('#lsq');
+const onScroll=()=>{const r=seq.getBoundingClientRect(),h=r.height-innerHeight;const p=Math.min(.9999,Math.max(0,-r.top/h));setLine(Math.floor(p*LINES.length));
+  /* store: the site scrolls inside its frame while the section passes */
+  const vp=$('#lstVp'),im=$('#lstImg');if(vp&&im&&im.complete){const b=vp.getBoundingClientRect(),q=Math.min(1,Math.max(0,(innerHeight-b.top)/(innerHeight+b.height)));
+    im.style.transform=`translateY(${-(im.offsetHeight-vp.clientHeight)*(reduce?0:q)}px)`;}
+  /* photo parallax */
+  if(!reduce)document.querySelectorAll('.lph figure img').forEach(im=>{const b=im.parentNode.getBoundingClientRect();const c=(b.top+b.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${(c*-4).toFixed(2)}%)`;});};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+/* icon band */
+$('#lib').innerHTML=[0,1,2].map(r=>{const seqI=[...LINES,...LINES,...LINES,...LINES].slice(r*3,r*3+24);return `<div class="ibr">${[...seqI,...seqI].map(l=>`<i style="${mask(l.icon)}"></i>`).join('')}</div>`;}).join('');
+/* reveals, counters, the drawn symbol, curtains */
+const run=(el,to)=>{if(reduce){el.textContent=to;return;}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1300);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const els=[...document.querySelectorAll('.rv,.on-draw,.lph figure')];
+if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));document.querySelectorAll('.cn').forEach(e=>e.textContent=e.dataset.to);}
+else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');x.target.querySelectorAll('.cn').forEach(c=>run(c,+c.dataset.to));io.unobserve(x.target);}}),{threshold:.15});els.forEach(e=>io.observe(e));}
+requestAnimationFrame(()=>$('#lh').classList.add('in'));
+})();
+</script>
+</body>
+</html>

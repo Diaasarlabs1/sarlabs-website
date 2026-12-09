@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en" data-auto-theme="light">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<script>/* r127 no dark mode */(function(){var d=document.documentElement;d.dataset.theme=d.getAttribute("data-auto-theme")||"light"})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>(v3_4) Brands made at SAR Labs: our own brands and the brands we make | SAR Labs</title>
+<meta name="description" content="The brands made at SAR Labs, the cosmetics R&amp;D lab and manufacturer in Istanbul: our own brands BIOSAR, DERMONIC and LUMRA, and the brands we make for our clients.">
+<link rel="canonical" href="https://sarlabs.example/brands.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/brand.css?v=r40">
+<link rel="stylesheet" href="assets/v3.css?v=1">
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<script src="assets/theme.js?v=3" defer></script>
+<link rel="stylesheet" href="assets/cs2.css?v=13">
+<style>
+/* r100 brands page, new version (Diaa 2026-12-08: "redesign the brands page at all with the new versions as we edited and designed the latest things,
+   and make creative animations"). Built from the latest site language: the card with the moving brand-gradient band and the S-slope folder tab
+   (hero, r92-r94), the wallet (Ways in, r99, V789 "it looks cool"). Made the live brands.html on 2026-12-08 (Diaa: "okay add this to the website we are
+   developing", gate: skip overwrite 2 30); previous page in _versions/brands_r99.html, working copy brands_r100.html. PROPOSED. */
+:root{--band:url("assets/sarlabs_gradient_band_norust_2400x800_v04.jpg");--p0:#1E152D;--p1:#2A2040;--p2:#342A48;--p3:#433A57;--lw:#EDEDEC;--lb:#131313}
+body{background:#F3F3F2}
+.wrap{max-width:1680px;margin-inline:auto;padding-inline:var(--m,clamp(16px,4vw,72px))}
+main{padding-top:100px}
+.crumb{color:#5E5C59;margin:0 0 14px}.crumb a{color:var(--lb);text-decoration:underline;text-underline-offset:3px}
+@keyframes band{to{background-position:100% 50%}}
+.slope{position:absolute;top:0;left:100%;width:var(--sl);height:100%;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%231E152D'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+html[data-theme="dark"] .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%230F0B17'/%3E%3C/svg%3E")}
+
+/* 1 hero: one big folder card */
+.bk{--top:96px;--st:66px;--tw:44%;--sl:72px;position:relative;border-radius:28px;overflow:hidden;min-height:min(78vh,720px);isolation:isolate;color:var(--lw)}
+.bk-band{position:absolute;inset:0 0 auto 0;height:calc(var(--top) + var(--st) + 40px);background:var(--band) 0% 50%/260% auto no-repeat;animation:band 40s ease-in-out infinite alternate}
+.bk-label{position:absolute;top:22px;right:28px;color:var(--lb);font-size:12px;letter-spacing:.06em}
+.bk-label.l{left:28px;right:auto}
+.bk-tab{position:absolute;left:0;top:var(--top);width:var(--tw);height:calc(var(--st) + 2px);background:var(--p0);border-radius:28px 0 0 0;z-index:2;display:flex;align-items:center;gap:14px;padding:0 30px}
+.bk-tab b{font-weight:600;font-size:clamp(16px,1.25vw,19px);letter-spacing:-.01em}
+.bk-tab .mono{font-size:12px;color:#A29DAF;letter-spacing:.06em}
+.bk-face{position:absolute;left:0;right:0;bottom:0;top:calc(var(--top) + var(--st));background:linear-gradient(180deg,var(--p0) 0%,var(--p1) 45%,var(--p3) 100%);border-radius:0 28px 28px 28px;z-index:1}
+.bk-in{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,72px);padding:calc(var(--top) + var(--st) + clamp(28px,3vw,52px)) clamp(26px,3vw,52px) clamp(28px,3vw,48px);min-height:inherit;align-items:end}
+.bk h1{margin:0;font-weight:600;font-size:clamp(52px,6.8vw,120px);line-height:.92;letter-spacing:-.045em}
+.bk h1 .w{display:block;overflow:hidden;padding-bottom:.08em;margin-bottom:-.08em}
+.bk h1 .w>span{display:inline-block;transform:translateY(108%);transition:transform 1.2s cubic-bezier(.65,.05,0,1) var(--d,0s)}
+.bk.in h1 .w>span{transform:none}
+.bk h1 em{font-style:normal;color:#BCB8C7}
+.bk-tx{margin:clamp(20px,2.4vw,36px) 0 0;max-width:46ch;font-size:clamp(17px,1.3vw,21px);line-height:1.5;color:#D4D1DC}
+.bk-num{display:flex;gap:clamp(22px,3vw,48px);margin:clamp(24px,3vw,44px) 0 0}
+.bk-num div{display:flex;flex-direction:column;gap:6px}
+.bk-num dd{margin:0;font-weight:600;font-size:clamp(44px,4.4vw,76px);line-height:.9;letter-spacing:-.05em}
+.bk-num dt{font-size:12px;color:#A29DAF;letter-spacing:.06em}
+/* logo flipper: one brand at a time, flipping up like a split card */
+.flip{position:relative;justify-self:end;width:min(100%,420px);aspect-ratio:5/4;border-radius:22px;background:rgba(237,237,236,.06);box-shadow:inset 0 0 0 1px rgba(237,237,236,.12);overflow:hidden;perspective:900px}
+.flip .fl{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 30px;opacity:0;transform:rotateX(-70deg) translateY(30%);transform-origin:50% 100%;transition:opacity .6s,transform .9s cubic-bezier(.16,1,.3,1)}
+.flip .fl.on{opacity:1;transform:none}
+.flip .fl.out{opacity:0;transform:rotateX(70deg) translateY(-30%);transform-origin:50% 0}
+.flip .fl .mono{font-size:12px;color:#A29DAF;letter-spacing:.06em;display:flex;justify-content:space-between}
+.flip .fl img{align-self:center;max-width:72%;max-height:38%;width:auto;height:auto;object-fit:contain}
+.flip .fl img.dk{filter:brightness(0) invert(.93)}
+.flip .bar{position:absolute;left:22px;right:22px;bottom:16px;height:3px;border-radius:3px;background:rgba(237,237,236,.14);overflow:hidden}
+.flip .bar i{display:block;height:100%;background:var(--band) 0% 50%/240% auto;transform-origin:left;transform:scaleX(0)}
+.flip .bar i.run{animation:fbar 2.6s linear forwards}@keyframes fbar{to{transform:scaleX(1)}}
+
+/* 2 case studies: the wallet */
+.sec{padding-block:clamp(56px,6vw,110px) 0}
+.sh{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(20px,3vw,56px);align-items:end}
+.sh .lbl{display:flex;gap:12px;color:#5E5C59}
+.sh h2{margin:0;font-weight:600;font-size:clamp(40px,4.6vw,84px);line-height:.95;letter-spacing:-.045em;color:var(--lb)}
+.sh p{margin:14px 0 0;max-width:52ch;color:#2A2929;font-size:clamp(16px,1.2vw,19px);line-height:1.5}
+.wl{--pk:220px;--strip:56px;--C:420px;--sh:120px;--sl2:96px;--dip:46px;position:relative;overflow:hidden;height:calc(var(--pk) + var(--strip) * 1 + var(--C) + 22px);margin-top:clamp(28px,3vw,48px)}
+.wl-cd{--c:#7A98B3;position:absolute;left:4%;right:4%;top:calc(100% - var(--pk) - var(--strip) * (2 - var(--i)));height:calc(var(--pk) + var(--strip) * (2 - var(--i)) + var(--C));
+  border-radius:24px;background:var(--c);color:var(--lb);z-index:calc(1 + var(--i));transition:transform .95s cubic-bezier(.16,1,.3,1),box-shadow .6s}
+.wl-cd[data-i="1"]{--c:#CCD5BC}
+.wl-tab{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;height:var(--strip);padding:0 24px;cursor:pointer;border-radius:24px 24px 0 0}
+.wl-tab .mono{font-size:12px;letter-spacing:.06em;opacity:.7}.wl-tab b{font-weight:600;font-size:clamp(16px,1.25vw,19px);letter-spacing:-.01em}.wl-tab .r{margin-left:auto}
+.wl-tab:focus-visible{outline:2px solid var(--lb);outline-offset:-6px}
+.wl-body{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(18px,2.4vw,40px);padding:4px 24px 24px;align-items:start;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.wl-media{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/9;background:#0A0A09}
+.wl-media video,.wl-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.6s cubic-bezier(.16,1,.3,1)}
+.wl-cd.out .wl-media video,.wl-cd.out .wl-media img{transform:scale(1.04)}
+.wl-tx{display:flex;flex-direction:column;align-items:flex-start;gap:16px;padding-top:6px}
+.wl-tx .lg{height:clamp(24px,2.2vw,34px);width:auto;filter:brightness(0) invert(.075)}
+.wl-tx p{margin:0;font-size:clamp(16px,1.2vw,18px);line-height:1.5;color:#2A2929;max-width:40ch}
+.wl-cd:not(.out):hover{transform:translateY(-8px)}
+.wl-cd.out{transform:translateY(calc(-1 * (var(--C) - var(--strip))));box-shadow:0 30px 60px -36px rgba(30,21,45,.55)}
+.wl-cd.out .wl-body{opacity:1;transform:none;transition-delay:.25s}
+.wl-pk{position:absolute;left:0;right:0;bottom:0;height:var(--pk);z-index:20;border-radius:28px;color:var(--lw);background:linear-gradient(180deg,var(--p0) 0%,var(--p1) 55%,var(--p3) 100%);
+  padding:clamp(24px,2.6vw,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;
+  -webkit-mask:linear-gradient(#000 0 0) left top/var(--sh) 100% no-repeat,linear-gradient(#000 0 0) right top/var(--sh) 100% no-repeat,linear-gradient(#000 0 0) left bottom/100% calc(100% - var(--dip)) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0C45 0 45 46 90 46L0 46Z' fill='%23000'/%3E%3C/svg%3E") var(--sh) 0/var(--sl2) var(--dip) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46C45 46 45 0 90 0L90 46Z' fill='%23000'/%3E%3C/svg%3E") calc(100% - var(--sh)) 0/var(--sl2) var(--dip) no-repeat;
+  mask:linear-gradient(#000 0 0) left top/var(--sh) 100% no-repeat,linear-gradient(#000 0 0) right top/var(--sh) 100% no-repeat,linear-gradient(#000 0 0) left bottom/100% calc(100% - var(--dip)) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 46' preserveAspectRatio='none'%3E%3Cpath d='M0 0C45 0 45 46 90 46L0 46Z' fill='%23000'/%3E%3C/svg%3E") var(--sh) 0/var(--sl2) var(--dip) no-repeat,url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 46' preserveAspectRatio='none'%3E%3Cpath d='M0 46C45 46 45 0 90 0L90 46Z' fill='%23000'/%3E%3C/svg%3E") calc(100% - var(--sh)) 0/var(--sl2) var(--dip) no-repeat}
+.wl-pk .big{display:flex;align-items:flex-end;gap:14px}
+.wl-pk .big b{font-weight:600;font-size:clamp(64px,6.4vw,112px);line-height:.85;letter-spacing:-.05em}
+.wl-pk .big .mono{font-size:12px;letter-spacing:.06em;line-height:1.5;color:#BCB8C7;padding-bottom:4px}
+.wl-pk .note{max-width:36ch;font-size:15px;line-height:1.5;color:#D4D1DC;text-align:right;margin:0}
+
+/* 3 every brand: small folder cards, filterable */
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:clamp(24px,2.6vw,40px)}
+.chips button{all:unset;box-sizing:border-box;cursor:pointer;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 18px;border-radius:999px;background:#E4E2E8;color:var(--lb);font-weight:500;font-size:15px;transition:background .3s,color .3s}
+.chips button .mono{font-size:11px;opacity:.6}
+.chips button[aria-pressed="true"]{background:var(--p0);color:var(--lw)}
+.chips button:focus-visible{outline:2px solid var(--lb);outline-offset:3px}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.fc{--top:22%;--st:52px;--tw:58%;--sl:44px;position:relative;display:block;aspect-ratio:4/5;border-radius:24px;overflow:hidden;isolation:isolate;color:var(--lw);text-decoration:none}
+.fc[hidden]{display:none}
+.fc-band{position:absolute;inset:0 0 auto 0;height:calc(var(--top) + var(--st) + 60px);background:var(--band) var(--bx,0%) 50%/320% auto no-repeat;animation:band 30s ease-in-out infinite alternate;animation-delay:var(--bd,0s)}
+.fc-n{position:absolute;top:14px;right:16px;font-size:11.5px;letter-spacing:.06em;color:var(--lb)}
+.fc-tab,.fc-face{transition:transform .8s cubic-bezier(.16,1,.3,1)}
+.fc-tab{position:absolute;left:0;top:var(--top);width:var(--tw);height:calc(var(--st) + 2px);background:var(--p0);border-radius:24px 0 0 0;z-index:2;display:flex;flex-direction:column;justify-content:center;padding:0 18px;gap:2px}
+.fc-tab b{font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap}
+.fc-tab .mono{font-size:10.5px;color:#A29DAF;letter-spacing:.06em;white-space:nowrap}
+.fc-face{position:absolute;left:0;right:0;bottom:0;top:calc(var(--top) + var(--st));background:linear-gradient(180deg,var(--p0) 0%,var(--p1) 50%,var(--p3) 100%);border-radius:0 24px 24px 24px;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px 18px 54px}
+.fc-face img{max-width:70%;max-height:30%;width:auto;height:auto;object-fit:contain;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.fc-face img.dk{filter:brightness(0) invert(.93)}
+.fc-go{position:absolute;left:18px;right:18px;bottom:16px;display:flex;justify-content:space-between;align-items:center;font-size:11.5px;letter-spacing:.06em;color:#BCB8C7}
+.fc-go i{width:30px;height:30px;border-radius:50%;background:var(--lw);display:grid;place-items:center;transition:transform .5s cubic-bezier(.16,1,.3,1)}
+.fc-go i::before{content:"";width:7px;height:7px;border-top:2px solid var(--lb);border-right:2px solid var(--lb);transform:translateX(-1px) rotate(45deg)}
+.fc:hover .fc-tab,.fc:hover .fc-face,.fc:focus-visible .fc-tab,.fc:focus-visible .fc-face{transform:translateY(14px)}
+.fc:hover .fc-face img,.fc:focus-visible .fc-face img{transform:scale(1.06)}
+.fc:hover .fc-go i{transform:translateX(4px)}
+.fc:focus-visible{outline:3px solid var(--p0);outline-offset:4px}
+.fc.case .fc-tab .mono{color:#CCD5BC}
+
+/* 4 end card */
+.end{padding-block:clamp(56px,6vw,110px) clamp(64px,7vw,120px)}
+.ek{--top:70px;--st:62px;--tw:38%;--sl:64px;position:relative;border-radius:28px;overflow:hidden;min-height:340px;isolation:isolate;color:var(--lw)}
+.ek .bk-band{height:calc(var(--top) + var(--st) + 40px)}
+.ek .bk-tab{gap:14px}
+.ek-in{position:relative;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;padding:calc(var(--top) + var(--st) + 40px) clamp(26px,3vw,52px) clamp(28px,3vw,44px)}
+.ek h2{margin:0;font-weight:600;font-size:clamp(40px,4.6vw,84px);line-height:.95;letter-spacing:-.045em}
+.ek .cta{background:var(--lw)!important;color:var(--lb)!important}.ek .cta i{background:var(--lb)!important}.ek .cta i::before{border-color:var(--lw)!important}
+
+html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.215,.61,.355,1) var(--d,0ms),transform 1.1s cubic-bezier(.16,1,.3,1) var(--d,0ms)}
+html.js .rv.in{opacity:1;transform:none}
+html[data-theme="dark"] body{background:#131313}
+html[data-theme="dark"] :is(.bk-tab,.fc-tab){background:#0F0B17}
+html[data-theme="dark"] :is(.bk-face,.fc-face,.wl-pk){background:linear-gradient(180deg,#0F0B17,#1E152D 55%,#342A48)}
+html[data-theme="dark"] .sh h2{color:var(--lw)}html[data-theme="dark"] :is(.sh p,.sh .lbl,.crumb){color:#B7B7B5}
+@media (max-width:1100px){.fg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:900px){
+  .bk{--top:76px;--st:58px;--tw:66%;--sl:48px;min-height:0}
+  .bk-tab{padding:0 20px}
+  .bk-label.l{display:none}
+  .bk-in{grid-template-columns:1fr;align-items:start}
+  .flip{justify-self:stretch;width:100%;aspect-ratio:16/9}
+  .sh{grid-template-columns:1fr}
+  .wl{--pk:200px;--strip:52px;--C:560px;--sh:44px;--sl2:64px;--dip:34px}
+  .wl-body{grid-template-columns:1fr;padding:2px 16px 18px}
+  .wl-tab{padding:0 16px}.wl-tab .r{display:none}
+  .wl-pk{flex-direction:column;align-items:flex-start}.wl-pk .note{text-align:left}
+  .fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .fc{--st:46px;--tw:72%;--sl:32px}
+  .fc-tab{padding:0 12px}.fc-tab b{font-size:13px}.fc-tab .mono{font-size:9.5px}
+  .ek{--tw:64%;--sl:48px}
+  .ek .bk-tab .mono{display:none}
+  .fc-face{padding:12px 12px 46px}.fc-face img{max-width:84%;max-height:42%}
+  .fc-go{left:12px;right:12px;bottom:12px;font-size:10px}.fc-go i{width:26px;height:26px}
+}
+@media (prefers-reduced-motion:reduce){
+  .bk-band,.fc-band{animation:none}
+  .bk h1 .w>span{transform:none;transition:none}
+  .flip .fl{transition:none}
+  .wl-cd,.wl-body,.fc-tab,.fc-face,.fc-face img{transition:none}
+  html.js .rv{opacity:1;transform:none}
+}
+</style>
+<link rel="stylesheet" href="assets/hdr_folder.css?v=r140c">
+</head>
+<body>
+<header class="hdr"><a class="logo" href="index.html" aria-label="SAR Labs home"><img src="assets/logo/sarlabs_logo_horizontal-1line_lab-black.svg" alt="" width="151" height="20"></a>
+<nav aria-label="Main"><a href="brands.html" aria-current="page">Our brands</a><a href="index.html#ways">Ways in</a><a href="index.html#how">How we work</a><a href="index.html#quality">Quality</a></nav>
+<a class="cta" href="index.html#start">Book a meeting <i aria-hidden="true"></i></a></header>
+<main>
+
+<section aria-labelledby="bk-h">
+  <div class="wrap">
+    <p class="mono crumb"><a href="index.html">SAR Labs home</a> · Made at SAR Labs</p>
+    <div class="bk" id="bk">
+      <div class="bk-band" aria-hidden="true"><span class="bk-label mono l">Brand index · 08 brands</span><span class="bk-label mono">SAR Labs · Istanbul</span></div>
+      <div class="bk-tab" aria-hidden="true"><b>Brands made at SAR Labs</b><span class="slope"></span></div>
+      <div class="bk-face" aria-hidden="true"></div>
+      <div class="bk-in">
+        <div>
+          <h1 id="bk-h"><span class="w"><span style="--d:.1s">Brands made</span></span><span class="w"><span style="--d:.24s">at <em>SAR Labs.</em></span></span></h1>
+          <p class="bk-tx">Our own brands, and the brands we make for our clients. Every one goes through the same lab, the same seven stages and the same QA release.</p>
+          <dl class="bk-num"><div><dd><span class="cn" data-to="3">0</span></dd><dt class="mono">Own brands</dt></div><div><dd><span class="cn" data-to="5">0</span></dd><dt class="mono">Brands we make</dt></div><div><dd><span class="cn" data-to="2">0</span></dd><dt class="mono">Full case studies</dt></div></dl>
+        </div>
+        <div class="mks" aria-hidden="true"><svg class="mks-s" viewBox="120 90 960 580" aria-hidden="true"><line class="lat" x1="1298.3" y1="1490.3" x2="-384.6" y2="-192.7"/><line class="lat" x1="1395.5" y1="1393.0" x2="-287.4" y2="-289.9"/><line class="lat" x1="1418.5" y1="1370.0" x2="-264.4" y2="-312.9"/><line class="lat" x1="1492.8" y1="1295.7" x2="-190.1" y2="-387.2"/><line class="lat" x1="1515.7" y1="1272.8" x2="-167.2" y2="-410.1"/><line class="lat" x1="1590.0" y1="1198.5" x2="-92.9" y2="-484.4"/><line class="lat" x1="1613.0" y1="1175.5" x2="-69.9" y2="-507.4"/><line class="lat" x1="1710.3" y1="1078.3" x2="27.3" y2="-604.6"/><line class="lat" x1="-144.2" y1="1490.3" x2="1658.9" y2="-312.9"/><line class="lat" x1="-218.5" y1="1416.0" x2="1584.6" y2="-387.2"/><line class="lat" x1="-315.7" y1="1318.7" x2="1487.4" y2="-484.4"/><line class="lat" x1="-338.7" y1="1295.7" x2="1464.4" y2="-507.4"/><line class="lat" x1="-436.0" y1="1198.5" x2="1367.2" y2="-604.6"/><line class="lat" x1="-510.3" y1="1124.2" x2="1292.9" y2="-678.9"/><path class="mk-fill" d="M794.501 162.541 C794.501 162.541 697.250 259.792 697.250 259.792 C697.250 259.792 628.377 190.919 628.377 190.919 C612.705 175.246 587.295 175.246 571.623 190.919 C571.623 190.919 479.792 282.750 479.792 282.750 C479.792 282.750 570.343 373.301 570.343 373.301 C574.043 377.001 574.043 382.999 570.343 386.699 C570.343 386.699 531.127 425.915 531.127 425.915 C515.455 441.588 490.045 441.588 474.372 425.915 C474.372 425.915 331.206 282.750 331.206 282.750 C331.206 282.750 239.376 374.580 239.376 374.580 C223.703 390.253 223.703 415.663 239.376 431.335 C239.376 431.335 405.499 597.459 405.499 597.459 C405.499 597.459 502.750 500.208 502.750 500.208 C502.750 500.208 571.623 569.081 571.623 569.081 C587.295 584.754 612.705 584.754 628.377 569.081 C628.377 569.081 720.208 477.250 720.208 477.250 C720.208 477.250 629.657 386.699 629.657 386.699 C625.957 382.999 625.957 377.001 629.657 373.301 C629.657 373.301 668.873 334.085 668.873 334.085 C684.545 318.412 709.955 318.412 725.628 334.085 C725.628 334.085 868.794 477.250 868.794 477.250 C868.794 477.250 960.624 385.420 960.624 385.420 C976.297 369.747 976.297 344.337 960.624 328.665 C960.624 328.665 794.501 162.541 794.501 162.541Z"/><path class="mk-solid" d="M794.501 162.541 C794.501 162.541 697.250 259.792 697.250 259.792 C697.250 259.792 628.377 190.919 628.377 190.919 C612.705 175.246 587.295 175.246 571.623 190.919 C571.623 190.919 479.792 282.750 479.792 282.750 C479.792 282.750 570.343 373.301 570.343 373.301 C574.043 377.001 574.043 382.999 570.343 386.699 C570.343 386.699 531.127 425.915 531.127 425.915 C515.455 441.588 490.045 441.588 474.372 425.915 C474.372 425.915 331.206 282.750 331.206 282.750 C331.206 282.750 239.376 374.580 239.376 374.580 C223.703 390.253 223.703 415.663 239.376 431.335 C239.376 431.335 405.499 597.459 405.499 597.459 C405.499 597.459 502.750 500.208 502.750 500.208 C502.750 500.208 571.623 569.081 571.623 569.081 C587.295 584.754 612.705 584.754 628.377 569.081 C628.377 569.081 720.208 477.250 720.208 477.250 C720.208 477.250 629.657 386.699 629.657 386.699 C625.957 382.999 625.957 377.001 629.657 373.301 C629.657 373.301 668.873 334.085 668.873 334.085 C684.545 318.412 709.955 318.412 725.628 334.085 C725.628 334.085 868.794 477.250 868.794 477.250 C868.794 477.250 960.624 385.420 960.624 385.420 C976.297 369.747 976.297 344.337 960.624 328.665 C960.624 328.665 794.501 162.541 794.501 162.541Z"/><path class="mk-line" d="M794.501 162.541 C794.501 162.541 697.250 259.792 697.250 259.792 C697.250 259.792 628.377 190.919 628.377 190.919 C612.705 175.246 587.295 175.246 571.623 190.919 C571.623 190.919 479.792 282.750 479.792 282.750 C479.792 282.750 570.343 373.301 570.343 373.301 C574.043 377.001 574.043 382.999 570.343 386.699 C570.343 386.699 531.127 425.915 531.127 425.915 C515.455 441.588 490.045 441.588 474.372 425.915 C474.372 425.915 331.206 282.750 331.206 282.750 C331.206 282.750 239.376 374.580 239.376 374.580 C223.703 390.253 223.703 415.663 239.376 431.335 C239.376 431.335 405.499 597.459 405.499 597.459 C405.499 597.459 502.750 500.208 502.750 500.208 C502.750 500.208 571.623 569.081 571.623 569.081 C587.295 584.754 612.705 584.754 628.377 569.081 C628.377 569.081 720.208 477.250 720.208 477.250 C720.208 477.250 629.657 386.699 629.657 386.699 C625.957 382.999 625.957 377.001 629.657 373.301 C629.657 373.301 668.873 334.085 668.873 334.085 C684.545 318.412 709.955 318.412 725.628 334.085 C725.628 334.085 868.794 477.250 868.794 477.250 C868.794 477.250 960.624 385.420 960.624 385.420 C976.297 369.747 976.297 344.337 960.624 328.665 C960.624 328.665 794.501 162.541 794.501 162.541Z" pathLength="1000"/><line class="hd" x1="628.4" y1="190.9" x2="612.7" y2="175.2"/><circle class="hd" cx="612.7" cy="175.2" r="3"/><line class="hd" x1="571.6" y1="190.9" x2="587.3" y2="175.2"/><circle class="hd" cx="587.3" cy="175.2" r="3"/><line class="hd" x1="570.3" y1="373.3" x2="574.0" y2="377.0"/><circle class="hd" cx="574.0" cy="377.0" r="3"/><line class="hd" x1="570.3" y1="386.7" x2="574.0" y2="383.0"/><circle class="hd" cx="574.0" cy="383.0" r="3"/><line class="hd" x1="531.1" y1="425.9" x2="515.5" y2="441.6"/><circle class="hd" cx="515.5" cy="441.6" r="3"/><line class="hd" x1="474.4" y1="425.9" x2="490.0" y2="441.6"/><circle class="hd" cx="490.0" cy="441.6" r="3"/><line class="hd" x1="239.4" y1="374.6" x2="223.7" y2="390.3"/><circle class="hd" cx="223.7" cy="390.3" r="3"/><line class="hd" x1="239.4" y1="431.3" x2="223.7" y2="415.7"/><circle class="hd" cx="223.7" cy="415.7" r="3"/><line class="hd" x1="571.6" y1="569.1" x2="587.3" y2="584.8"/><circle class="hd" cx="587.3" cy="584.8" r="3"/><line class="hd" x1="628.4" y1="569.1" x2="612.7" y2="584.8"/><circle class="hd" cx="612.7" cy="584.8" r="3"/><line class="hd" x1="629.7" y1="386.7" x2="626.0" y2="383.0"/><circle class="hd" cx="626.0" cy="383.0" r="3"/><line class="hd" x1="629.7" y1="373.3" x2="626.0" y2="377.0"/><circle class="hd" cx="626.0" cy="377.0" r="3"/><line class="hd" x1="668.9" y1="334.1" x2="684.5" y2="318.4"/><circle class="hd" cx="684.5" cy="318.4" r="3"/><line class="hd" x1="725.6" y1="334.1" x2="710.0" y2="318.4"/><circle class="hd" cx="710.0" cy="318.4" r="3"/><line class="hd" x1="960.6" y1="385.4" x2="976.3" y2="369.7"/><circle class="hd" cx="976.3" cy="369.7" r="3"/><line class="hd" x1="960.6" y1="328.7" x2="976.3" y2="344.3"/><circle class="hd" cx="976.3" cy="344.3" r="3"/><rect class="an" x="789.5" y="157.5" width="10" height="10"/><rect class="an" x="692.3" y="254.8" width="10" height="10"/><rect class="an" x="623.4" y="185.9" width="10" height="10"/><rect class="an" x="566.6" y="185.9" width="10" height="10"/><rect class="an" x="474.8" y="277.7" width="10" height="10"/><rect class="an" x="565.3" y="368.3" width="10" height="10"/><rect class="an" x="565.3" y="381.7" width="10" height="10"/><rect class="an" x="526.1" y="420.9" width="10" height="10"/><rect class="an" x="469.4" y="420.9" width="10" height="10"/><rect class="an" x="326.2" y="277.7" width="10" height="10"/><rect class="an" x="234.4" y="369.6" width="10" height="10"/><rect class="an" x="234.4" y="426.3" width="10" height="10"/><rect class="an" x="400.5" y="592.5" width="10" height="10"/><rect class="an" x="497.7" y="495.2" width="10" height="10"/><rect class="an" x="566.6" y="564.1" width="10" height="10"/><rect class="an" x="623.4" y="564.1" width="10" height="10"/><rect class="an" x="715.2" y="472.3" width="10" height="10"/><rect class="an" x="624.7" y="381.7" width="10" height="10"/><rect class="an" x="624.7" y="368.3" width="10" height="10"/><rect class="an" x="663.9" y="329.1" width="10" height="10"/><rect class="an" x="720.6" y="329.1" width="10" height="10"/><rect class="an" x="863.8" y="472.3" width="10" height="10"/><rect class="an" x="955.6" y="380.4" width="10" height="10"/><rect class="an" x="955.6" y="323.7" width="10" height="10"/><g class="call c-notch"><line x1="452.3" y1="403.8" x2="526.6" y2="329.5"/><text x="513.4" y="398.7">t/φ = 0.618</text></g><g class="call c-angle"><line x1="868.8" y1="477.3" x2="1028.8" y2="477.3"/><path d="M964.8 477.3 A96 96 0 0 0 936.7 409.4"/><text x="978.8" y="453.3">45.00°</text></g></svg><span class="mks-c"><span class="mks-n">00</span> / 24 anchor points</span><style>/* r114 Diaa: "make the animation of the icon directly on the background, not the video": the identity site's §09 construction drawing (same SVG, same steps: lattice, line, 24 Rust anchors with handles, t/φ = 0.618, 45.00°, white fill) as live code on a 15 s clock */.mks{--rule:#B7B7B5;--steel:#7A98B3;--rust:#D2512F;--iron:#5E5C59;--white:#EDEDEC;justify-self:end;width:min(100%,620px);aspect-ratio:960/580;position:relative}.mks-s{display:block;width:100%;height:100%;overflow:hidden}.mks .lat{stroke:var(--rule);stroke-opacity:.28;stroke-width:1}.mks .mk-fill{fill:#232229}.mks .mk-solid{fill:var(--white);opacity:0}.mks .mk-line{fill:none;stroke:var(--steel);stroke-width:1.6;stroke-dasharray:1000;stroke-dashoffset:1000}.mks .an{fill:var(--rust);opacity:0;transition:opacity .35s}.mks .hd{stroke:var(--iron);fill:var(--iron);stroke-width:1.2;opacity:0;transition:opacity .35s}.mks .call{opacity:0;transition:opacity .6s}.mks .call line,.mks .call path{stroke:var(--white);stroke-width:2;fill:none;stroke-linecap:round}.mks .call text{fill:var(--white);font-family:"Geist Mono",ui-monospace,monospace;font-size:17px}.mks-c{position:absolute;right:0;bottom:-6px;font-family:"Geist Mono",ui-monospace,monospace;font-size:11.5px;letter-spacing:.06em;color:#B7B7B5;text-transform:uppercase}@media (max-width:900px){.mks{justify-self:stretch;width:100%}}</style><script>(()=>{const r=document.querySelector('.mks');if(!r)return;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const line=r.querySelector('.mk-line'),solid=r.querySelector('.mk-solid'),lat=[...r.querySelectorAll('.lat')],an=[...r.querySelectorAll('.an')],hd=[...r.querySelectorAll('.hd')],
+cN=r.querySelector('.c-notch'),cA=r.querySelector('.c-angle'),cnt=r.querySelector('.mks-n');
+/* the identity site's §09 construction, on a clock instead of scroll: 11 s build, 3 s hold, 1 s fade, then again */
+const BUILD=11,HOLD=3,FADE=1,LEN=BUILD+HOLD+FADE,ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+function paint(k,fade){const draw=Math.min(1,k/.62),fill=Math.min(1,Math.max(0,(k-.74)/.16));
+ line.style.strokeDashoffset=(1000*(1-draw)).toFixed(1);line.style.opacity=(1-fill)*fade;lat.forEach(l=>l.style.opacity=Math.min(1,k*6)*(1-fill)*fade);
+ let shown=0;an.forEach((a,i)=>{const on=draw>(i/an.length)*.98&&k>.005;if(on)shown++;a.style.opacity=on?(1-fill)*fade:0;});
+ hd.forEach((h,i)=>h.style.opacity=(draw>(i/hd.length)*.98&&k>.005)?(1-fill)*.9*fade:0);
+ cN.style.opacity=(k>.22&&k<.46)?fade:0;cA.style.opacity=(k>.48&&k<.72)?fade:0;solid.style.opacity=fill*fade;
+ r.querySelector('.mk-fill').style.opacity=fade;if(cnt)cnt.textContent=String(shown).padStart(2,'0');}
+if(reduce){paint(1,1);return;}
+let t0=null,on=false;new IntersectionObserver(es=>{const was=on;on=es[0].isIntersecting;if(on&&!was)requestAnimationFrame(loop);}).observe(r);
+function loop(n){if(!on)return;if(t0===null)t0=n;const t=((n-t0)/1000)%LEN;
+ const k=t<BUILD?ease(t/BUILD):1, fade=t<BUILD+HOLD?1:1-(t-BUILD-HOLD)/FADE;paint(k,Math.max(0,fade));requestAnimationFrame(loop);}
+})();</script></div><div class="mkv" style="display:none" aria-hidden="true"><video muted preload="none"></video><!-- r113 Diaa: "I want just the icon animation": the brand-mark part of the construction film only (11.4 s to 20.05 s), soft fades for the loop --><style>/* r112 Diaa: "we already have the animation in the foundations website design, put it directly on the black background without that frame":
+   the approved construction film (identity site §08, APR-0184; web copy 960 px, 30 fps) sits straight on the card's black, edges faded into it */
+.mkv{justify-self:end;width:min(100%,600px);aspect-ratio:16/9;position:relative}
+.mkv video{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(120% 120% at 50% 50%,#000 58%,transparent 78%);mask:radial-gradient(120% 120% at 50% 50%,#000 58%,transparent 78%)}
+#bk .bk-face,#bk .bk-tab{background:#121411}
+@media (max-width:900px){.mkv{justify-self:stretch;width:100%}}
+</style><script>if(matchMedia('(prefers-reduced-motion: reduce)').matches){const v=document.querySelector('.mkv video');v.removeAttribute('autoplay');v.pause();}</script></div><div class="mk" hidden aria-hidden="true" style="display:none"><span class="mk-t mono"><span>The mark, calculated</span><span>φ = 1.618</span></span><svg class="mkc" viewBox="0 0 345.62 322.71" aria-hidden="true"><g class="rot"><g class="grid"><line class="g" pathLength="1" x1="70.00" y1="46.00" x2="70.00" y2="276.71"/><line class="g" pathLength="1" x1="118.54" y1="46.00" x2="118.54" y2="276.71"/><line class="g" pathLength="1" x1="130.00" y1="46.00" x2="130.00" y2="276.71"/><line class="g" pathLength="1" x1="167.08" y1="46.00" x2="167.08" y2="276.71"/><line class="g" pathLength="1" x1="178.54" y1="46.00" x2="178.54" y2="276.71"/><line class="g" pathLength="1" x1="215.62" y1="46.00" x2="215.62" y2="276.71"/><line class="g" pathLength="1" x1="227.08" y1="46.00" x2="227.08" y2="276.71"/><line class="g" pathLength="1" x1="275.62" y1="46.00" x2="275.62" y2="276.71"/><line class="g" pathLength="1" x1="46.00" y1="252.71" x2="299.62" y2="252.71"/><line class="g" pathLength="1" x1="46.00" y1="215.62" x2="299.62" y2="215.62"/><line class="g" pathLength="1" x1="46.00" y1="167.08" x2="299.62" y2="167.08"/><line class="g" pathLength="1" x1="46.00" y1="155.62" x2="299.62" y2="155.62"/><line class="g" pathLength="1" x1="46.00" y1="107.08" x2="299.62" y2="107.08"/><line class="g" pathLength="1" x1="46.00" y1="70.00" x2="299.62" y2="70.00"/></g><rect class="b" pathLength="1" x="70.00" y="70.00" width="60.00" height="97.08" style="--k:0"/><rect class="b" pathLength="1" x="118.54" y="155.62" width="60.00" height="60.00" style="--k:1"/><rect class="b" pathLength="1" x="167.08" y="107.08" width="60.00" height="60.00" style="--k:2"/><rect class="b" pathLength="1" x="215.62" y="155.62" width="60.00" height="97.08" style="--k:3"/><path class="fill" d="M275.62 155.62 C275.62 155.62 227.08 155.62 227.08 155.62 C227.08 155.62 227.08 121.25 227.08 121.25 C227.08 113.42 220.74 107.08 212.92 107.08 C212.92 107.08 167.08 107.08 167.08 107.08 C167.08 107.08 167.08 152.28 167.08 152.28 C167.08 154.13 165.59 155.62 163.74 155.62 C163.74 155.62 144.16 155.62 144.16 155.62 C136.34 155.62 130.00 149.28 130.00 141.46 C130.00 141.46 130.00 70.00 130.00 70.00 C130.00 70.00 84.16 70.00 84.16 70.00 C76.34 70.00 70.00 76.34 70.00 84.16 C70.00 84.16 70.00 167.08 70.00 167.08 C70.00 167.08 118.54 167.08 118.54 167.08 C118.54 167.08 118.54 201.46 118.54 201.46 C118.54 209.28 124.88 215.62 132.71 215.62 C132.71 215.62 178.54 215.62 178.54 215.62 C178.54 215.62 178.54 170.43 178.54 170.43 C178.54 168.58 180.04 167.08 181.88 167.08 C181.88 167.08 201.46 167.08 201.46 167.08 C209.28 167.08 215.62 173.42 215.62 181.25 C215.62 181.25 215.62 252.71 215.62 252.71 C215.62 252.71 261.46 252.71 261.46 252.71 C269.28 252.71 275.62 246.36 275.62 238.54 C275.62 238.54 275.62 155.62 275.62 155.62Z"/><g class="dims"><g class="dm"><line x1="215.62" y1="274.71" x2="275.62" y2="274.71"/><text x="245.62" y="290.71">t</text></g><g class="dm"><line x1="297.62" y1="252.71" x2="297.62" y2="155.62"/><text x="305.62" y="208.16" text-anchor="start">φt</text></g><g class="dm"><line x1="190.00" y1="89.08" x2="227.08" y2="89.08"/><text x="208.54" y="81.08">t/φ</text></g><g class="dm"><circle cx="84.16" cy="84.16" r="14.16"/><text x="62.00" y="60.00" text-anchor="end">r = t/φ³</text></g><g class="dm"><line x1="70.00" y1="40.00" x2="130.00" y2="40.00"/></g></g></g><g class="an"><line x1="-28.00" y1="296.71" x2="100.00" y2="296.71"/><line x1="36.00" y1="296.71" x2="81.25" y2="251.45"/><path d="M75.68 296.71 A39.68 39.68 0 0 0 64.06 268.65"/><text x="101.28" y="277.51" text-anchor="start">45.00°</text></g></svg><span class="mk-t mono"><span>Every brand here is made in this lab</span><span>Istanbul</span></span><span class="mk-bar"><i></i></span><style>/* r111 Diaa: "smooth and slow, the angles and numbers to show everything is calculated": the mark builds from the approved construction
+   A Golden 45 (APR-0129; geometry from Logo-Design/_golden-ratio_build/gr_geom.py, t = 1) on a 14 s loop: grid, blocks, t / φt / t/φ / r = t/φ³, fill, turn to 45.00° */
+.mk .mkc{display:block;width:72%;height:auto;margin:-4px auto -6px;overflow:visible;font-family:"Geist Mono",ui-monospace,monospace} .mkc .rot{transform-box:view-box;transform-origin:50% 50%;animation:mkrot 14s cubic-bezier(.65,.05,0,1) infinite} .mkc .g{stroke:#EDEDEC;stroke-width:.8;opacity:.28;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;animation:mkg 14s cubic-bezier(.45,0,.2,1) infinite} .mkc .b{fill:none;stroke:#EDEDEC;stroke-width:1.2;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke;animation:mkb 14s cubic-bezier(.45,0,.2,1) infinite;animation-delay:calc(var(--k) * .22s)} .mkc .fill{fill:#EDEDEC;opacity:0;animation:mkf 14s ease-in-out infinite} .mkc .dims{opacity:0;animation:mkd 14s ease-in-out infinite} .mkc .dm line,.mkc .dm circle{stroke:#BCB8C7;stroke-width:1;fill:none;vector-effect:non-scaling-stroke} .mkc text{fill:#D4D1DC;font-size:13px;text-anchor:middle;letter-spacing:.04em} .mkc .an{opacity:0;animation:mka 14s ease-in-out infinite} .mkc .an line,.mkc .an path{stroke:#BCB8C7;stroke-width:1;fill:none;vector-effect:non-scaling-stroke} @keyframes mkg{0%{stroke-dashoffset:1;opacity:.28}16%{stroke-dashoffset:0}40%{opacity:.28}50%,100%{stroke-dashoffset:0;opacity:0}} @keyframes mkb{0%,6%{stroke-dashoffset:1;opacity:1}26%{stroke-dashoffset:0;opacity:1}46%{opacity:1}54%,100%{stroke-dashoffset:0;opacity:0}} @keyframes mkd{0%,24%{opacity:0}32%,44%{opacity:1}52%,100%{opacity:0}} @keyframes mkf{0%,40%{opacity:0}52%,88%{opacity:1}95%,100%{opacity:0}} @keyframes mkrot{0%,54%{transform:rotate(0)}68%,96%{transform:rotate(-45deg)}97%,100%{transform:rotate(0)}} @keyframes mka{0%,60%{opacity:0}68%,86%{opacity:1}92%,100%{opacity:0}} .mk-bar i{animation-duration:14s!important} @media (prefers-reduced-motion:reduce){.mkc .rot,.mkc .g,.mkc .b,.mkc .fill,.mkc .dims,.mkc .an{animation:none}.mkc .fill{opacity:1}.mkc .rot{transform:rotate(-45deg)}.mkc .g,.mkc .b{opacity:0}.mkc .an{opacity:1}}</style></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="cs-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="lbl"><span class="mono">01</span><span class="mono">Case studies</span></div><div><h2 id="cs-h">Two brands, from zero.</h2><p>Pull a card out of the wallet to see the case.</p></div></div>
+    <!-- the two full cases as cards in the wallet (same component as Ways in) -->
+    <div class="wl rv" id="wl" style="--d:120ms"><div role="tablist" aria-label="Case studies">
+      <article class="wl-cd" data-i="0" style="--i:0"><button class="wl-tab" type="button" role="tab" id="wlt0" aria-controls="wlp0" aria-selected="false"><span class="mono">Nº 04</span><b>SKINAYA</b><span class="mono r">Brand we make · Case study</span></button>
+        <div class="wl-body" role="tabpanel" id="wlp0" aria-labelledby="wlt0"><div class="wl-media"><img src="assets/skinaya/panels/skinaya_behance_07_p07.jpg" alt="" loading="lazy" width="1600" height="1033"></div>
+          <div class="wl-tx"><img class="lg" src="assets/logo/skinaya-wordmark.svg" alt="SKINAYA"><p>A dermocosmetic brand built from zero at SAR Labs: name architecture for five skin concerns, identity, colour and type systems, and packaging for 17 products in French and English.</p><a class="cta" href="brands/skinaya.html">See the full case <i aria-hidden="true"></i></a></div></div></article>
+      <article class="wl-cd" data-i="1" style="--i:1"><button class="wl-tab" type="button" role="tab" id="wlt1" aria-controls="wlp1" aria-selected="false" tabindex="-1"><span class="mono">Nº 03</span><b>LUMRA</b><span class="mono r">Own brand · Case study</span></button>
+        <div class="wl-body" role="tabpanel" id="wlp1" aria-labelledby="wlt1"><div class="wl-media"><img src="assets/lumra/img/hero_model_900.webp" srcset="assets/lumra/img/hero_model_900.webp 900w, assets/lumra/img/hero_model_2560.webp 2560w" sizes="(max-width:900px) 100vw, 56vw" alt="" loading="lazy" style="object-position:70% 40%"></div>
+          <div class="wl-tx"><img class="lg" src="assets/logo/logo_wordmark_ivory.svg" alt="LUMRA"><p>Our own dermocosmetic house: one identity, eight collections and 26 products. Identity, packaging in English and French, photography, catalogue and online store.</p><a class="cta" href="brands/lumra.html">See the full case <i aria-hidden="true"></i></a></div></div></article>
+    </div><div class="wl-pk"><div class="big"><b>02</b><span class="mono">Full case studies,<br>identity to shelf</span></div><p class="note">Each case shows the whole build: name, identity, packaging, photography and launch material, made in our own lab.</p></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="all-h">
+  <div class="wrap">
+    <div class="sh rv"><div class="lbl"><span class="mono">02</span><span class="mono">Every brand</span></div><div><h2 id="all-h">One lab, eight brands.</h2><p>Our own brands and the brands we make for our clients. Pull a name from the drawer.</p></div></div>
+    <!-- open item: client permission to show their logos (Vlori, Olara, Cliriva, AXIOR; SKINAYA) -->
+    <!-- r116 Diaa 2026-12-08: "for the brands we will remove this design and make it like the logos in motion on black shape, and the shape
+         will be like this (end card), and at the top will be the names of them as drawers". Brands without a case study get no page link (Diaa, same day). -->
+    <div class="ek dw rv" id="dw" style="--d:80ms">
+      <div class="bk-band" aria-hidden="true"><span class="bk-label mono">Nº 01–08 · Every brand</span></div>
+      <div class="bk-tab" aria-hidden="true"><b>The brand drawer</b><span class="mono">Pull a name</span><span class="slope"></span></div>
+      <div class="bk-face" aria-hidden="true"></div>
+      <div class="dw-in">
+        <div class="dw-dr" id="dwDr" role="tablist" aria-label="Brands made at SAR Labs"><svg class="dw-svg" aria-hidden="true"></svg></div>
+        <div class="dw-st" id="dwSt" role="tabpanel" aria-live="polite"><span class="dw-bar" aria-hidden="true"><i></i></span></div>
+        <div class="dw-mq" aria-hidden="true"><div class="dw-row"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="end" aria-labelledby="end-h">
+  <div class="wrap">
+    <div class="ek rv" id="ek">
+      <div class="bk-band" aria-hidden="true"><span class="bk-label mono">Nº 09 · Yours</span></div>
+      <div class="bk-tab" aria-hidden="true"><b>Your file</b><span class="mono">Opens at the first meeting</span><span class="slope"></span></div>
+      <div class="bk-face" aria-hidden="true"></div>
+      <div class="ek-in"><h2 id="end-h">Your brand is next.</h2><a class="cta big" href="index.html#start">Book a meeting<i aria-hidden="true"></i></a></div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">© 2026 SAR Labs · Pendik, Istanbul · <a href="tel:+902162662617">+90 216 266 26 17</a></div></footer>
+<script>
+document.documentElement.classList.add('js');
+(()=>{
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* reveals and counters */
+const run=(el,to)=>{if(reduce){el.textContent=to;return;}const t0=performance.now();const f=n=>{const p=Math.min(1,(n-t0)/1200);el.textContent=Math.round((1-Math.pow(1-p,3))*to);if(p<1)requestAnimationFrame(f);};requestAnimationFrame(f);};
+const els=$$('.rv');
+if(reduce||!('IntersectionObserver' in window)){els.forEach(e=>e.classList.add('in'));}
+else{const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12});els.forEach(e=>io.observe(e));}
+requestAnimationFrame(()=>{$('#bk').classList.add('in');$$('.cn').forEach(c=>run(c,+c.dataset.to));});
+/* logo flipper: the eight brands, one after another */
+const B=[['01','Own brand','assets/logo/BIOSAR_Logo-Secondary-Horizontal_White_v01.svg','BIOSAR',0],['02','Own brand','assets/logo/DERMONIC_LOGO_PRIMARY_WHITE_v01.svg','DERMONIC',0],
+  ['03','Own brand · Case study','assets/logo/logo_wordmark_ivory.svg','LUMRA',0],['04','Brand we make · Case study','assets/logo/skinaya-wordmark.svg','SKINAYA',1],
+  ['05','Brand we make','assets/logo/clients/vlori_logo_labwhite_v01.png','Vlori',0],['06','Brand we make','assets/logo/clients/olara_logo_labwhite_v01.png','Olara',0],
+  ['07','Brand we make','assets/logo/clients/cliriva_logo_labwhite_v01.png','Cliriva',0],['08','Brand we make','assets/logo/clients/axior_logo_labwhite_v01.png','AXIOR',0]];
+const flip=$('#flip');if(flip){
+flip.insertAdjacentHTML('afterbegin',B.map((b,i)=>`<div class="fl${i?'':' on'}"><span class="mono"><span>Nº ${b[0]}</span><span>${b[1]}</span></span><img${b[4]?' class="dk"':''} src="${b[2]}" alt=""><span class="mono"><span>${b[3]}</span><span></span></span></div>`).join(''));
+const fls=$$('.flip .fl'),bar=$('#flipBar');let fi=0;
+const tick=()=>{bar.classList.remove('run');void bar.offsetWidth;bar.classList.add('run');};
+if(!reduce){tick();setInterval(()=>{if(document.hidden)return;const prev=fls[fi];fi=(fi+1)%fls.length;prev.classList.remove('on');prev.classList.add('out');setTimeout(()=>prev.classList.remove('out'),900);fls[fi].classList.add('on');tick();},2600);}}
+/* wallet: pull a case out */
+const wl=$('#wl'),cds=[...wl.querySelectorAll('.wl-cd')],tabs=cds.map(c=>c.querySelector('.wl-tab'));let cur=-1;
+const vids=cds.map(c=>c.querySelector('video'));
+const set=(i,focus)=>{cur=i;cds.forEach((c,k)=>{c.classList.toggle('out',k===i);tabs[k].setAttribute('aria-selected',String(k===i));tabs[k].tabIndex=(i<0?k===0:k===i)?0:-1;const v=vids[k];if(v&&!reduce){k===i?v.play().catch(()=>{}):v.pause();}});if(focus&&i>=0)tabs[i].focus();};
+tabs.forEach((t,k)=>{t.addEventListener('click',()=>set(cur===k?-1:k));t.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(((cur<0?0:cur)+d+cds.length)%cds.length,true);}});});
+if('IntersectionObserver' in window){const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){setTimeout(()=>{if(cur<0)set(0);},500);io2.disconnect();}},{threshold:.35});io2.observe(wl);}else set(0);
+/* r116 brand drawer: stacked drawers carry the names (outline layers, tab per brand); the chosen drawer lifts and its logo moves in */
+const dr=$('#dwDr'),st=$('#dwSt'),svg=dr&&dr.querySelector('svg'),NS='http://www.w3.org/2000/svg';
+if(dr){
+const caseHref={LUMRA:'brands/lumra.html',SKINAYA:'brands/skinaya.html'};
+const D=B.map(b=>({n:b[0],kind:b[1],src:b[2],name:b[3],dk:b[4],href:caseHref[b[3]]||''}));
+const XW=[0,.5,.25,.75,.06,.56,.31,.79];
+let di=0,hold=0,timer=0;const btns=[],gs=[],slides=[];
+D.forEach((d,i)=>{
+  const g=document.createElementNS(NS,'g');g.setAttribute('class','dw-l');
+  ['f','t','s'].forEach(k=>{const p=document.createElementNS(NS,'path');p.setAttribute('class','dw-'+k);g.appendChild(p);});
+  svg.appendChild(g);gs.push(g);
+  const b=document.createElement('button');b.type='button';b.className='dw-tb';b.setAttribute('role','tab');b.id='dwt'+i;
+  b.setAttribute('aria-controls','dwSt');b.innerHTML=`<span class="mono">${d.n}</span><b>${d.name}</b>`;dr.appendChild(b);btns.push(b);
+  const s=document.createElement('div');s.className='dw-s';
+  s.innerHTML=`<span class="dw-m mono"><span>Nº ${d.n}</span><span>${d.kind}</span></span><img${d.dk?' class="dk"':''} data-b="${d.name.toLowerCase()}" src="${d.src}" alt="${d.name}">`+
+    (d.href?`<a class="cta dw-go" href="${d.href}" tabindex="-1">Open the case<i aria-hidden="true"></i></a>`:`<span class="dw-no mono">Made at SAR Labs</span>`);
+  st.appendChild(s);slides.push(s);
+});
+const row=$('.dw-row');row.innerHTML=[...D,...D].map(d=>`<img${d.dk?' class="dk"':''} data-b="${d.name.toLowerCase()}" src="${d.src}" alt="">`).join('');
+const draw=()=>{
+  const W=dr.clientWidth,nar=W<640,th=nar?32:36,gp=nar?38:30,tw=nar?W*.47:W*.205,sl=nar?12:16,H=th+7*gp+26;
+  dr.style.height=H+'px';svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.setAttribute('width',W);svg.setAttribute('height',H);
+  D.forEach((d,i)=>{
+    const x=nar?(i%2?W-tw:0):XW[i]*W,y=th+i*gp,r=10;
+    const top=`M0 ${y+r} Q0 ${y} ${r} ${y} L${Math.max(r,x)} ${y} C${x+sl*.55} ${y} ${x+sl*.45} ${y-th} ${x+sl} ${y-th} L${x+tw-sl} ${y-th} C${x+tw-sl*.45} ${y-th} ${x+tw-sl*.55} ${y} ${x+tw} ${y} L${W-r} ${y} Q${W} ${y} ${W} ${y+r}`;
+    gs[i].children[0].setAttribute('d',top+` L${W} ${H+20} L0 ${H+20}Z`);
+    gs[i].children[1].setAttribute('d',`M${x} ${y} C${x+sl*.55} ${y} ${x+sl*.45} ${y-th} ${x+sl} ${y-th} L${x+tw-sl} ${y-th} C${x+tw-sl*.45} ${y-th} ${x+tw-sl*.55} ${y} ${x+tw} ${y}Z`);
+    gs[i].children[2].setAttribute('d',top);
+    Object.assign(btns[i].style,{left:(x+sl)+'px',top:(y-th)+'px',width:(tw-2*sl)+'px',height:th+'px'});
+  });
+};
+const set=(i,user)=>{
+  di=(i+D.length)%D.length;
+  D.forEach((d,k)=>{const on=k===di;gs[k].classList.toggle('on',on);btns[k].classList.toggle('on',on);btns[k].setAttribute('aria-selected',String(on));btns[k].tabIndex=on?0:-1;
+    slides[k].classList.toggle('on',on);const a=slides[k].querySelector('a');if(a)a.tabIndex=on?0:-1;});
+  st.setAttribute('aria-labelledby','dwt'+di);
+  if(user)hold=performance.now()+12000;
+  const bar=st.querySelector('.dw-bar');bar.classList.remove('run');void bar.offsetWidth;if(!reduce)bar.classList.add('run');
+};
+btns.forEach((b,k)=>{b.addEventListener('click',()=>set(k,1));b.addEventListener('mouseenter',()=>{if(matchMedia('(hover:hover)').matches)set(k,1);});
+  b.addEventListener('keydown',e=>{const d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();set(di+d,1);btns[di].focus();}});});
+draw();set(0);
+if('ResizeObserver' in window){let lw=0;new ResizeObserver(()=>{if(dr.clientWidth!==lw){lw=dr.clientWidth;draw();}}).observe(dr);}else{addEventListener('resize',draw);addEventListener('load',draw);}
+if(!reduce){timer=setInterval(()=>{if(document.hidden||performance.now()<hold)return;set(di+1);},3400);}
+}
+})();
+</script>
+<style>/* r101 Diaa: "make the cover page fill the card here for each brand": under its strip, each case card is all cover, edge to edge;
+   the text and the button sit on the cover's dark side in Lab White (no shade layer) */
+.wl-body{position:absolute;left:0;right:0;top:var(--strip);height:calc(var(--C) - var(--strip));display:block;padding:0}
+.wl-media{position:absolute;inset:0;border-radius:0;aspect-ratio:auto}
+.wl-cd[data-i="0"] .wl-media video{object-position:50% 50%}
+.wl-cd[data-i="1"] .wl-media img{object-position:70% 35%!important}
+.wl-tx{position:absolute;left:clamp(20px,2.4vw,40px);bottom:clamp(20px,2.4vw,36px);max-width:min(38%,430px);padding:0;gap:14px;color:#EDEDEC}
+.wl-tx p{color:#D4D1DC;font-size:clamp(15px,1.1vw,17px)}
+.wl-tx .lg{filter:none;height:clamp(22px,2vw,30px)}
+.wl-cd[data-i="0"] .wl-tx .lg{display:none}
+.wl-tx .cta{background:#EDEDEC!important;color:#131313!important}.wl-tx .cta i{background:#131313!important}.wl-tx .cta i::before{border-color:#EDEDEC!important}
+@media (max-width:900px){.wl-tx{left:16px;right:16px;bottom:18px;max-width:none}.wl-cd[data-i="1"] .wl-media img{object-position:68% 30%!important}}
+</style>
+<style>/* r102 SKINAYA cover: its film keeps its own size on the right, on the film's own navy, so the text sits clear of the wordmark */
+.wl-cd[data-i="0"] .wl-media{background:#061012}
+.wl-cd[data-i="0"] .wl-media video{object-fit:contain;object-position:100% 50%}
+@media (max-width:900px){.wl-cd[data-i="0"] .wl-media video{object-position:50% 6%}}
+/* r102 Diaa: "keep the gradient, and instead of the gradient colour use the light stone colour": the folder cards' top band is Stone
+   (#ECE7E0, APR-0192), still, with a hairline edge because Stone sits on Lab White; the purple face gradient is unchanged */
+/* (r102 band-to-Stone reversed in r103) */
+</style>
+<style>/* r103 Diaa: "you made the opposite: keep the colourful gradient, and make the light Stone colour instead of the purple gradient":
+   folder cards keep the moving brand-gradient band; the tab and face are Stone #ECE7E0 (APR-0192); logos and text turn Lab Black */
+.fc-tab{background:#ECE7E0!important;color:#131313}
+.fc-tab .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23ECE7E0'/%3E%3C/svg%3E")!important}
+.fc-tab .mono{color:#5E5C59!important}.fc.case .fc-tab .mono{color:#433A57!important}
+.fc-face{background:#ECE7E0!important;color:#131313}
+.fc-face img,.fc-face img.dk{filter:brightness(0) invert(.075)!important}
+.fc-go{color:#5E5C59}.fc-go i{background:#131313}.fc-go i::before{border-color:#EDEDEC}
+.fc:focus-visible{outline-color:#131313}
+.fc::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(19,19,19,.07);pointer-events:none;z-index:4} /* Stone on Lab White needs an edge (Brand Pack note) */
+</style>
+<style>/* r104 Diaa: "the same thing here" (page hero card): moving gradient band kept; tab and face Stone #ECE7E0; text Lab Black.
+   The end card keeps its purple face (Diaa V791 "this looks good"). Flipper logos get a fixed height (the BIOSAR SVG had no size and showed empty). */
+#bk{color:#131313}
+#bk .bk-tab{background:#ECE7E0}#bk .bk-tab .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23ECE7E0'/%3E%3C/svg%3E")}
+#bk .bk-face{background:#ECE7E0}
+#bk::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(19,19,19,.07);pointer-events:none;z-index:5}
+#bk h1 em{color:#433A57}
+#bk .bk-tx{color:#2A2929}
+#bk .bk-num dt{color:#5E5C59}
+#bk .flip{background:rgba(19,19,19,.035);box-shadow:inset 0 0 0 1px rgba(19,19,19,.1)}
+#bk .flip .fl .mono{color:#5E5C59}
+.flip .fl img{height:clamp(34px,3.6vw,60px);width:auto;max-width:72%;max-height:none}
+#bk .flip .fl img,#bk .flip .fl img.dk{filter:brightness(0) invert(.075)}
+#bk .flip .bar{background:rgba(19,19,19,.1)}
+html[data-theme="dark"] #bk .bk-face,html[data-theme="dark"] #bk .bk-tab{background:#ECE7E0}
+</style>
+<style>/* r105 Diaa: "make the cover fill the frame, no blue or green colour": each case card is all cover, strip included; the strip reads in
+   Lab White on the cover. SKINAYA uses its "One blade of light" panel (bottle in a light beam, dark left side for the text). */
+.wl-cd{--c:#0A0E12}.wl-cd[data-i="1"]{--c:#1E1410}
+.wl-tab{position:relative;z-index:3;color:#EDEDEC}.wl-tab .mono{color:#BCB8C7;opacity:1}
+.wl-tab:focus-visible{outline-color:#EDEDEC}
+.wl-body{top:0!important;height:var(--C)!important;opacity:1!important;transform:none!important;border-radius:24px 24px 0 0;overflow:hidden}
+.wl-media{border-radius:24px 24px 0 0}
+.wl-cd[data-i="0"] .wl-media{background:#0A0E12}
+.wl-cd[data-i="0"] .wl-media img{object-fit:cover;object-position:88% 50%}
+.wl-tx{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.wl-cd.out .wl-tx{opacity:1;transform:none;transition-delay:.25s}
+.wl-cd[data-i="0"] .wl-tx .lg{display:block;filter:brightness(0) invert(.93)}
+@media (max-width:900px){.wl-cd[data-i="0"] .wl-media img{object-position:80% 30%}}
+</style>
+<style>/* r106 readability: SKINAYA text on the dark top-left, clear of the light beam; on phones the cover takes the top of the card
+   and the text sits below it on the card's own dark colour */
+@media (min-width:901px){
+  .wl-cd[data-i="0"] .wl-media img{object-position:88% 22%}
+  .wl-cd[data-i="0"] .wl-tx{top:calc(var(--strip) + 18px);bottom:auto}}
+@media (max-width:900px){
+  .wl-body{background:var(--c)}
+  .wl-media{bottom:auto!important;height:58%!important;border-radius:24px 24px 0 0}
+  .wl-cd[data-i="0"] .wl-media img{object-position:80% 0%;height:114%;inset:auto 0 auto 0;top:0} /* crops the panel's own caption line */
+  .wl-cd[data-i="1"] .wl-media img{object-position:66% 30%!important}
+  .wl-tx{top:calc(58% + 16px);bottom:auto}}
+</style>
+<style>/* r107 Diaa: "make this black, and this": the hero's "SAR Labs." and the case wallet pocket go Lab Black */
+#bk h1 em{color:#131313}
+.wl-pk{background:#131313!important}
+.wl-pk .big .mono{color:#B7B7B5}.wl-pk .note{color:#D9D9D7}
+</style>
+<style>/* r108 flipper: a clean change instead of the 3D flip (mid-flip frames overlapped and read as empty); one logo size scale */
+.flip{perspective:none}
+.flip .fl{transform:translateY(22px)!important;transform-origin:50% 50%!important;opacity:0;transition:opacity .45s ease,transform .7s cubic-bezier(.16,1,.3,1)!important}
+.flip .fl.on{opacity:1;transform:none!important;transition-delay:.2s!important}
+.flip .fl.out{opacity:0;transform:translateY(-22px)!important;transition-delay:0s!important}
+.flip .fl img{height:clamp(30px,3vw,48px)!important;max-width:62%}
+.flip .fl img[src*="DERMONIC"]{height:clamp(44px,4.4vw,72px)!important}
+.flip .fl img[src*="vlori"],.flip .fl img[src*="cliriva"],.flip .fl img[src*="axior"]{height:clamp(40px,4vw,64px)!important}
+</style>
+<style>/* r109 Diaa: "make this purple gradient black too": the end card's tab and face are Lab Black */
+#ek .bk-tab{background:#131313}#ek .bk-tab .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23131313'/%3E%3C/svg%3E")}
+#ek .bk-face{background:#131313}
+#ek .bk-tab .mono{color:#B7B7B5}
+html[data-theme="dark"] #ek .bk-tab,html[data-theme="dark"] #ek .bk-face{background:#131313}
+</style>
+<style>/* r110 Diaa: "make the white stone black too" (page hero card), "add the animation of the SAR Labs icon here" (instead of the logo card),
+   "make this shorter and black" (footer) */
+#bk{color:#EDEDEC}
+#bk .bk-tab,#bk .bk-face{background:#131313}#bk .bk-tab .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23131313'/%3E%3C/svg%3E")}
+#bk::after{display:none}
+#bk h1 em{color:#EDEDEC}#bk .bk-tx{color:#D9D9D7}#bk .bk-num dt{color:#B7B7B5}
+html[data-theme="dark"] #bk .bk-face,html[data-theme="dark"] #bk .bk-tab{background:#131313}
+/* the mark draws itself, fills, holds and fades, on a 6 s loop with a gradient progress line */
+.mk{position:relative;justify-self:end;width:min(100%,420px);aspect-ratio:5/4;border-radius:22px;background:rgba(237,237,236,.05);box-shadow:inset 0 0 0 1px rgba(237,237,236,.12);
+  display:flex;flex-direction:column;justify-content:space-between;padding:20px 22px 30px}
+.mk-t{display:flex;justify-content:space-between;gap:12px;font-size:11.5px;letter-spacing:.06em;color:#B7B7B5}
+.mk svg{display:block;width:58%;height:auto;margin:0 auto;overflow:visible}
+.mk-s{fill:none;stroke:#EDEDEC;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-dasharray:1;stroke-dashoffset:1;animation:mkdraw 6s cubic-bezier(.65,.05,0,1) infinite}
+.mk-f{fill:#EDEDEC;opacity:0;animation:mkfill 6s ease infinite}
+@keyframes mkdraw{0%{stroke-dashoffset:1;opacity:1}38%{stroke-dashoffset:0;opacity:1}86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes mkfill{0%,32%{opacity:0}48%,84%{opacity:1}100%{opacity:0}}
+.mk-bar{position:absolute;left:22px;right:22px;bottom:16px;height:3px;border-radius:3px;background:rgba(237,237,236,.14);overflow:hidden}
+.mk-bar i{display:block;height:100%;background:var(--band) 0% 50%/240% auto;transform-origin:left;animation:mkbar 6s linear infinite}
+@keyframes mkbar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (max-width:900px){.mk{justify-self:stretch;width:100%;aspect-ratio:16/10}.mk svg{width:44%}}
+@media (prefers-reduced-motion:reduce){.mk-s,.mk-f,.mk-bar i{animation:none}.mk-s{stroke-dashoffset:0}.mk-f{opacity:1}}
+/* footer: black and shorter */
+html body .ft{background:#131313!important}
+.ft{background:#131313!important;color:#EDEDEC;padding-block:18px!important;min-height:0!important}
+.ft .wrap{padding-block:0!important}
+.ft a{color:#EDEDEC}
+</style>
+<style>/* r116 brand drawer (replaces the eight folder cards): the end card's black folder shape; at its top the brand names sit on stacked
+   drawer tabs (outline layers, after Diaa's reference); the chosen drawer lifts and fills Lab White, its logo moves in on the black,
+   and every logo drifts along the bottom. Case brands (LUMRA, SKINAYA) open their case; the others have no page for now. */
+.dw{margin-top:clamp(24px,2.6vw,40px);min-height:0}
+#dw .bk-tab,#dw .bk-face{background:#131313}#dw .bk-tab .mono{color:#B7B7B5}
+#dw .bk-tab .slope{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23131313'/%3E%3C/svg%3E")}
+html[data-theme="dark"] #dw .bk-tab,html[data-theme="dark"] #dw .bk-face{background:#131313}
+.dw-in{position:relative;z-index:3;padding:calc(var(--top) + var(--st) + 30px) clamp(20px,3vw,52px) clamp(22px,2.4vw,36px)}
+.dw-dr{position:relative}
+.dw-svg{position:absolute;inset:0;display:block;overflow:visible}
+.dw-l{transition:transform .7s cubic-bezier(.16,1,.3,1)}
+.dw-l.on{transform:translateY(-8px)}
+.dw-f{fill:#131313}
+.dw-t{fill:#EDEDEC;opacity:0;transition:opacity .45s ease}
+.dw-l.on .dw-t{opacity:1}
+.dw-s{fill:none;stroke:rgba(237,237,236,.5);stroke-width:1.2;vector-effect:non-scaling-stroke}
+.dw-l.on .dw-s{stroke:#EDEDEC}
+.dw-tb{all:unset;box-sizing:border-box;position:absolute;z-index:2;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 6px;
+  color:#EDEDEC;transition:color .45s ease,transform .7s cubic-bezier(.16,1,.3,1)}
+.dw-tb b{font-weight:600;font-size:clamp(13px,1.05vw,16px);letter-spacing:-.01em;white-space:nowrap}
+.dw-tb .mono{font-size:11px;letter-spacing:.06em;opacity:.75}
+.dw-tb.on{color:#131313;transform:translateY(-8px)}
+.dw-tb:focus-visible{outline:2px solid #EDEDEC;outline-offset:4px;border-radius:6px}
+.dw-st{position:relative;height:clamp(220px,20vw,300px);margin-top:6px}
+.dw-s{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.dw-s.on{pointer-events:auto}
+.dw-s img{height:clamp(36px,3.8vw,62px);width:auto;max-width:70%;opacity:0;filter:blur(10px);transform:translateY(34px) scale(.96);
+  transition:opacity .5s ease,filter .7s ease,transform .9s cubic-bezier(.16,1,.3,1)}
+.dw-s.on img{opacity:1;filter:blur(0);transform:none;transition-delay:.18s}
+.dw-s img.dk,.dw-row img.dk{filter:brightness(0) invert(.93)}
+.dw-s.on img.dk{filter:brightness(0) invert(.93)}
+.dw-s:not(.on) img.dk{filter:brightness(0) invert(.93) blur(10px)}
+.dw img[data-b="dermonic"]{height:clamp(52px,5.4vw,88px)}
+.dw img[data-b="vlori"],.dw img[data-b="cliriva"],.dw img[data-b="axior"]{height:clamp(48px,5vw,80px)}
+.dw-m{position:absolute;left:0;top:18px;display:flex;gap:14px;font-size:12px;letter-spacing:.06em;color:#B7B7B5;opacity:0;transition:opacity .5s}
+.dw-go,.dw-no{position:absolute;right:0;bottom:22px;opacity:0;transform:translateY(10px);transition:opacity .5s,transform .8s cubic-bezier(.16,1,.3,1)}
+.dw-s.on :is(.dw-m,.dw-go,.dw-no){opacity:1;transform:none;transition-delay:.3s}
+.dw-no{font-size:12px;letter-spacing:.06em;color:#B7B7B5}
+.dw .dw-go{background:#EDEDEC!important;color:#131313!important}.dw .dw-go i{background:#131313!important}.dw .dw-go i::before{border-color:#EDEDEC!important}
+.dw-bar{position:absolute;left:0;right:0;bottom:0;height:2px;border-radius:2px;background:rgba(237,237,236,.14);overflow:hidden}
+.dw-bar i{display:block;height:100%;background:var(--band) 0% 50%/240% auto;transform:scaleX(0);transform-origin:left}
+.dw-bar.run i{animation:dwbar 3.4s linear forwards}
+@keyframes dwbar{to{transform:scaleX(1)}}
+.dw-mq{margin-top:clamp(18px,2vw,28px);overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.dw-row{display:flex;align-items:center;gap:clamp(48px,6vw,96px);width:max-content;animation:dwmq 48s linear infinite}
+.dw-row img{height:22px;width:auto;opacity:.42;flex:none}
+.dw-row img[data-b="dermonic"]{height:32px}.dw-row img:is([data-b="vlori"],[data-b="cliriva"],[data-b="axior"]){height:30px}
+@keyframes dwmq{to{transform:translateX(-50%)}}
+@media (max-width:900px){.dw{--tw:70%}.dw-in{padding-inline:16px}.dw-tb .mono{font-size:10px}.dw-st{height:240px}
+  .dw-m{top:10px}.dw-go,.dw-no{left:0;right:auto;bottom:18px}}
+@media (prefers-reduced-motion:reduce){.dw-row{animation:none}.dw-l,.dw-tb,.dw-s img,.dw-t{transition:none}}
+</style>
+</body>
+</html>

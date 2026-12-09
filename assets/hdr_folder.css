@@ -1,0 +1,50 @@
+/* r139 Diaa: "make this bar fit with the new cards / folder design".
+   The header is a folder: a raised tab holds the logo, the folder shoulder curve (same SVG slope as the cards,
+   M0 0C34 0 30 66 64 66) steps down into the body that holds the nav and the CTA. Shared by every page.
+   r139b: Lab Black #131313, not white on white (V843). r139d: full width, 12px edges like the hero cards (V844).
+   r140/r140b amethyst gradient and edge waves tried; r140c Diaa: "KEEP IT BACK BLACK": solid Lab Black again,
+   no motion. Lab White logo and links, Lab White CTA pill; Graphite #2A2929 on the dark SKINAYA page. */
+html body .hdr{
+  --hs:16px;            /* tab step height */
+  --hsw:48px;           /* shoulder width */
+  --htw:200px;          /* tab width before the shoulder: 26 pad + 151 logo + 23 */
+  --hc:#131313;
+  background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+  border-radius:0!important;box-shadow:none!important;isolation:isolate;color:#EDEDEC!important;
+  padding:calc(var(--hs) + 6px) 6px 6px 26px!important;
+  left:12px!important;right:12px!important;max-width:none!important;margin-inline:0!important;top:10px!important
+}
+html body .hdr::before{content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:var(--htw);right:0;top:var(--hs);bottom:0;background:var(--hc);border-radius:0 28px 28px 0}
+html body .hdr::after{content:"";position:absolute;z-index:-1;pointer-events:none;
+  left:0;top:0;bottom:0;width:calc(var(--htw) + var(--hsw));border-radius:28px 0 0 28px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%23131313'/%3E%3C/svg%3E") right top/var(--hsw) var(--hs) no-repeat,
+    linear-gradient(var(--hc),var(--hc)) left top/calc(100% - var(--hsw) + 1px) 100% no-repeat,
+    linear-gradient(var(--hc),var(--hc)) right bottom/var(--hsw) calc(100% - var(--hs) + 1px) no-repeat}
+/* logo sits centred in the full tab height; Lab White master file */
+html body .hdr .logo{display:flex;align-items:center;flex:none;margin-top:calc(-1 * var(--hs));min-height:calc(44px + var(--hs))!important}
+html body header.hdr .logo img{content:url("logo/sarlabs_logo_horizontal-1line_lab-white.svg")}
+/* links: Lab White, hover a Graphite pill */
+html body header.hdr .nav a,html body header.hdr nav a{color:#EDEDEC!important}
+html body header.hdr .nav a:hover,html body header.hdr nav a:hover{background:#2A2929!important;color:#EDEDEC!important}
+/* CTA: Lab White pill, Lab Black circle */
+html body header.hdr .cta{background:#EDEDEC!important;color:#131313!important}
+html body header.hdr .cta i{background:#131313!important}
+html body header.hdr .cta i::before{border-color:#EDEDEC!important}
+html body header.hdr .menu-b{background:#2A2929!important;color:#EDEDEC!important}
+html body header.hdr :focus-visible{outline-color:#EDEDEC!important}
+/* dark pages (SKINAYA case): on the Lab Black ground the folder is Graphite #2A2929, the dark card colour */
+html[data-theme="dark"] body .hdr{--hc:#2A2929;background:transparent!important;box-shadow:none!important}
+html[data-theme="dark"] body .hdr::after{background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 66' preserveAspectRatio='none'%3E%3Cpath d='M0 0C34 0 30 66 64 66H0Z' fill='%232A2929'/%3E%3C/svg%3E"),
+    linear-gradient(var(--hc),var(--hc)),linear-gradient(var(--hc),var(--hc))}
+html[data-theme="dark"] body header.hdr .nav a:hover,html[data-theme="dark"] body header.hdr nav a:hover{background:#433A57!important}
+html[data-theme="dark"] body header.hdr .menu-b{background:#433A57!important}
+@media (max-width:760px){
+  /* phone: smaller logo and a compact CTA so the pill stays inside the body, clear of the shoulder */
+  html body .hdr{--hs:12px;--hsw:26px;--htw:144px;padding-left:20px!important;gap:8px}
+  html body .hdr .logo img{height:15px}
+  html body .hdr .cta{font-size:13px;gap:10px;padding:4px 4px 4px 14px;min-height:40px}
+  html body .hdr .cta i{width:32px;height:32px}
+}

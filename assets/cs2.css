@@ -1,0 +1,97 @@
+/* SAR Labs website v3_2 · colour system (Diaa 2026-12-08: "make a version 3 like a second part, recolour the whole website ... professional,
+   with the colour systems and the heat maps and the contrasts, use the prime colours as in the identity foundation, most of the website white
+   and black with the accent colours of the brand"). PROPOSED.
+   Roles (Brand Pack design.yaml + DESIGN_LANGUAGE §2, APR-0189):
+   paper   Lab White #EDEDEC ............ page ground (base 40 %)
+   card    Lab White 50 #F3F3F2 ......... raised cards (lightest step of the Lab White ramp; PROPOSED in v3)
+   quiet   Stone #ECE7E0 ................ quiet surfaces: inactive tabs, alternate spines, chips (base 15 %)
+   ink     Lab Black #131313 ............ text, the one primary action (black pill), strong marks (base 15 %)
+   ink-2   Graphite #2A2929 / muted Iron #5E5C59 (documented working neutrals)
+   sign    Smoky Amethyst #342A48 ....... signature moments only, Lab White text on it (primary 14 %)
+   second  Olivine Grey #CCD5BC ......... the one secondary on this site: "you approve" moments (8 %)
+   data    Dusty Steel Blue #7A98B3 ..... small data marks only (progress fills), never text on white (5 %)
+   point   Rust Brick #D2512F ........... one point per view: the live progress mark in the hero (3 %)
+   Heat map: the eye goes to the highest contrast, so the black pill (Book a meeting) is the hottest thing in every view, the amethyst
+   signature second, everything else stays quiet paper and ink. */
+html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{
+  --white:#EDEDEC;--g50:#EDEDEC;--stone:#ECE7E0;--black:#131313;--graphite:#2A2929;--iron:#5E5C59;
+  --am50:#F3F3F2;--am100:#F3F3F2;--am2:#ECE7E0;--am200:#ECE7E0;--am300:#ECE7E0;--am600:#5E5C59;--am700:#5E5C59;
+  --sk:#F3F3F2;--sk1:#F3F3F2;--card:#F3F3F2;--sign:#342A48;--second:#CCD5BC;--data:#7A98B3;--point:#D2512F}
+html:not([data-theme="dark"]),html:not([data-theme="dark"]) body{background:#EDEDEC}
+html[data-theme="dark"],html[data-theme="dark"] body{--am50:#2A2929;--am100:#2A2929;--am200:#2A2929;--am2:#2A2929;--sk:#2A2929;--sk1:#2A2929;--card:#2A2929}
+
+/* ---- Rust Brick = one point per view: only the live progress line in the hero questions ---- */
+html,html body{--ru:var(--black)}
+:is(.cta.ru,.cta.go,.qtail .cta.go,.mbar .s){background:var(--black)!important;color:var(--white)!important}
+.hq-prog i{background:#D2512F!important}
+.btab .bt-k{color:#A29DAF}.btab i{background:#CCD5BC}
+/* ---- signature (Smoky Amethyst, Lab White on it): the hero word, the active file, the ISO card, the footer ---- */
+.hb h1 .lab,.bp-hero h1 em{animation:none!important;color:#342A48!important}
+html[data-theme="dark"] .hb h1 .lab,html[data-theme="dark"] .bp-hero h1 em{color:#A29DAF!important}
+/* ---- second colour (Olivine Grey): only where the founder approves ---- */
+.srow .yp,.yp{background:#CCD5BC!important;color:#131313!important;padding:3px 10px!important;border-radius:10px!important}
+.ap i,.sthead .ap i{background:#CCD5BC!important;box-shadow:inset 0 0 0 1px rgba(19,19,19,.22)}
+html:not([data-theme="dark"]) .ap{color:#131313!important}
+/* ---- paper and ink everywhere else ---- */
+html:not([data-theme="dark"]) .srow:hover,html:not([data-theme="dark"]) .srow.on{background:#F3F3F2!important}
+html:not([data-theme="dark"]) .ledger.tiles .row:is(.t-ol,.t-sk,.t-am,.t-bk){background:#F3F3F2}
+html:not([data-theme="dark"]) .ledger.tiles .row:is(.t-ol,.t-sk,.t-am,.t-bk) :is(dt,dd,p){color:#131313}
+html:not([data-theme="dark"]) .ledger.tiles .row .ix{color:#5E5C59}
+html:not([data-theme="dark"]) .bs-sp.ta,html:not([data-theme="dark"]) .bs-sp.on{background:#F3F3F2}html:not([data-theme="dark"]) .bs-sp.tb{background:#ECE7E0}html:not([data-theme="dark"]) .bs-tm{background:#ECE7E0}
+html:not([data-theme="dark"]) .bs-sp.on{background:#F3F3F2}
+html:not([data-theme="dark"]) .bs-sp.ta,html:not([data-theme="dark"]) .bs-sp.on{box-shadow:inset 0 0 0 1px rgba(19,19,19,.09)}
+
+/* r56 (Diaa 2026-12-08, V758 "I want similar to this": keep the drawer). The thick inset ring on the clicked tab is gone: no ring after a mouse click, a thin outside ring for keyboard only */
+html body .dr .fo-tab:focus:not(:focus-visible){outline:none}
+html body .dr .fo-tab:focus-visible{outline:2px solid var(--black);outline-offset:3px;border-radius:20px 20px 4px 4px}
+/* r59 (Diaa 2026-12-08, V759 "I want this back" = version 06, v3 r50 file drawer with the tilted sheet): the drawer is restored from v3
+   (markup, style and motion copied from v3/_versions/index_v3_before_sheet-measured_20261208.html) with its own Amethyst ramp tints. */
+html body .dr{--b4:#A29DAF;--b3:#BCB8C7;--b2:#D4D1DC;--b1:#E8E6EE}
+html[data-theme="dark"] body .dr{--b4:#4A4458;--b3:#3D3650;--b2:#34304A;--b1:#2A2929}
+/* r60 (Diaa 2026-12-08: "make the selected one with the purple colour and the others with stone colour"): the chosen file is Smoky Amethyst
+   (tab, back and face; Lab White type 11.4:1, labels Amethyst 300 5.1:1, Lab White pill), the other files are Stone #ECE7E0 with Lab Black type.
+   The tilted file sheet stays paper. */
+html body .dr{--b4:#ECE7E0;--b3:#ECE7E0;--b2:#ECE7E0;--b1:#ECE7E0}
+html body .dr .fo-back,html body .dr .fo-tab,html body .dr .fo-front{transition:background-color .6s cubic-bezier(.215,.61,.355,1),color .4s,padding .5s cubic-bezier(.19,1,.22,1)}
+/* r61 (Diaa 2026-12-08: "keep the purple as this one" = the light purple of version 06): the chosen file keeps version 06's own tints,
+   back and tab Amethyst 400 #A29DAF, face Amethyst 300 #BCB8C7, Lab Black type (7.0:1 / 9.9:1); the other files stay Stone. */
+html body .dr .fo.on .fo-back,html body .dr .fo.on .fo-tab{background:#A29DAF!important;color:#131313}
+html body .dr .fo.on .fo-front{background:#BCB8C7!important;color:#131313}
+html body .dr .fo.on .fo-tab .mono{color:#2A2929;opacity:1}
+html[data-theme="dark"] body .dr{--b4:#2A2929;--b3:#2A2929;--b2:#2A2929;--b1:#2A2929}
+/* r62 (Diaa 2026-12-08: "make this a lighter tone of stone colour"): the files that are not chosen use Stone 100 #ECE7E0 (one step lighter on the
+   Stone ramp, same colour_math.py method as the approved ramps; PROPOSED value) with a hairline so they still read on the paper ground. */
+html body .dr{--b4:#ECE7E0;--b3:#ECE7E0;--b2:#ECE7E0;--b1:#ECE7E0}
+html:not([data-theme="dark"]) body .dr .fo:not(.on) :is(.fo-tab,.fo-back){box-shadow:inset 0 0 0 1px rgba(19,19,19,.07)}
+html[data-theme="dark"] body .dr{--b4:#2A2929;--b3:#2A2929;--b2:#2A2929;--b1:#2A2929}
+/* r63 (Diaa 2026-12-08: "one will be Stone and one will be the lighter of Stone"): the file right behind the chosen one is Stone #ECE7E0,
+   the farthest file is Stone 100 #ECE7E0, so the drawer steps from purple to Stone to light Stone. */
+html:not([data-theme="dark"]) body .dr .fo[data-d="1"]{--bk:#ECE7E0;--fr:#ECE7E0}
+html:not([data-theme="dark"]) body .dr .fo[data-d="2"]{--bk:#ECE7E0;--fr:#ECE7E0}
+html:not([data-theme="dark"]) body .dr .fo[data-d="1"] :is(.fo-tab,.fo-back){box-shadow:none}
+/* r64 (Diaa 2026-12-08: "keep this colour [light Stone] ... instead of the Stone colour"): both files behind the chosen one use Stone 100 #ECE7E0 with the hairline. Brand Pack change pending Diaa confirmation. */
+html:not([data-theme="dark"]) body .dr .fo[data-d="1"],html:not([data-theme="dark"]) body .dr .fo[data-d="2"]{--bk:#ECE7E0;--fr:#ECE7E0}
+html:not([data-theme="dark"]) body .dr .fo[data-d="1"] :is(.fo-tab,.fo-back){box-shadow:inset 0 0 0 1px rgba(19,19,19,.07)}
+/* r65 (APR-0192, Diaa 2026-12-08 "both"): Stone is now #ECE7E0 in the Brand Pack and on the site; Stone surfaces on Lab White get a hairline */
+html:not([data-theme="dark"]) .bs-sp.tb{box-shadow:inset 0 0 0 1px rgba(19,19,19,.08)}
+/* r67 (Diaa 2026-12-08: "make those, while scrolling down, be filled with the light purple colour", then "more contrast"):
+   in How we work the seven stage marks and the "You approve" chips start as light Stone and fill with Amethyst 400 #A29DAF as the scroll
+   reaches them (Lab Black type on it 7.0:1; the mark against the paper 2.4:1 as a graphic, plus the label beside it). The chip fills left to right. */
+html body #how .links.scr .blk .sq{opacity:1!important;background:#ECE7E0!important;box-shadow:inset 0 0 0 1px rgba(19,19,19,.08);transform:rotate(45deg) scale(.9)!important;
+  transition:background-color .7s cubic-bezier(.215,.61,.355,1),transform .9s cubic-bezier(.19,1,.22,1),box-shadow .5s!important}
+html body #how .links.scr .blk.lit .sq,html body #how .links.scr .blk.cur .sq{background:#A29DAF!important;box-shadow:none;transform:rotate(45deg) scale(1)!important}
+html body #how .links.scr .blk.cur .sq{transform:rotate(45deg) scale(1.1)!important}
+html body #how .links.scr .blk .bn,html body #how .links.scr .blk b{opacity:.5}
+html body #how .links.scr .blk.lit .bn,html body #how .links.scr .blk.lit b{opacity:1}
+html body #how .links .ph::after{background:linear-gradient(90deg,#A29DAF 0 var(--f,100%),#ECE7E0 var(--f,100%) 100%)!important}
+html body #how .srow .yp{background:linear-gradient(#A29DAF,#A29DAF) left center/0% 100% no-repeat,#ECE7E0!important;color:#131313!important;
+  transition:background-size .9s cubic-bezier(.65,.05,0,1)!important}
+html body #how .srow.seen .yp{background-size:100% 100%,auto!important}
+html body #how .stbl:not(.scr) .srow .yp{background:#A29DAF!important}
+html[data-theme="dark"] body #how .links.scr .blk .sq{background:#2A2929!important}
+html[data-theme="dark"] body #how .srow .yp{background:linear-gradient(#A29DAF,#A29DAF) left center/0% 100% no-repeat,#2A2929!important}
+html[data-theme="dark"] body #how .srow.seen .yp{background-size:100% 100%,auto!important;color:#131313!important}
+/* r68 (Diaa 2026-12-08: "make the background colour here a darker tone of the purple"): footer on Amethyst 950 #1E152D (approved Amethyst ramp,
+   APR-0189); Lab White type 16.0:1, Amethyst 300 #A29DAF labels 6.6:1 */
+html body .ft{background:#1E152D!important}
+html body .ft .mono,html body .ft .legal{color:#A29DAF!important}

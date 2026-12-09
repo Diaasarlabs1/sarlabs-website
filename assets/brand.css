@@ -1,0 +1,56 @@
+/* SAR Labs brand pages (r1, PROPOSED 2026-12-03). Diaa: "each brand will have its own page". Same system as the home page. */
+:root{--white:#EDEDEC;--stone:#D1CCC4;--black:#131313;--graphite:#2A2929;--iron:#5E5C59;--rule:#B7B7B5;--am:#342A48;--am2:#D4D1DC;--ru:#D2512F;
+--sans:"Geist","Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;--m:clamp(16px,4vw,72px);--gap:clamp(12px,1.6vw,24px);--pad:clamp(80px,9vw,150px);--land:cubic-bezier(.65,.05,0,1);--snap:cubic-bezier(.4,0,.2,1)}
+*{box-sizing:border-box}body{margin:0;background:var(--white);color:var(--black);font-family:var(--sans);font-size:18px;line-height:1.55;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0}ul,ol{padding:0;list-style:none}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+.mono{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+.wrap{max-width:1680px;margin-inline:auto;padding-inline:var(--m)}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+:focus-visible{outline:3px solid var(--black);outline-offset:3px}
+mark.tbc{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border-radius:999px;background:#7A98B3;color:var(--black);font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;line-height:1.6}
+.hdr{position:fixed;top:12px;left:var(--m);right:var(--m);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;border-radius:999px;padding:6px 6px 6px 22px}
+.hdr .logo img{height:20px;width:auto}
+.hdr nav{display:flex;gap:4px;margin-left:auto}.hdr nav a{min-height:44px;display:flex;align-items:center;padding:0 14px;border-radius:999px;font-size:15px}.hdr nav a:hover{background:var(--stone)}
+.cta{display:inline-flex;align-items:center;gap:14px;background:var(--black);color:var(--white);border-radius:999px;padding:6px 6px 6px 20px;font-weight:600;font-size:15px;min-height:48px;white-space:nowrap}
+.cta i{width:36px;height:36px;border-radius:50%;background:var(--white);display:grid;place-items:center}.cta i::before{content:"";width:8px;height:8px;border-top:2px solid var(--black);border-right:2px solid var(--black);transform:translateX(-1px) rotate(45deg)}
+.cta.big{min-height:60px;font-size:17px;padding-left:26px}.cta.big i{width:46px;height:46px}
+.cta.ru{background:var(--ru);color:var(--black)}.cta.ru i{background:var(--black)}.cta.ru i::before{border-color:var(--white)}
+/* hero */
+.bh{background:var(--black);color:var(--white);padding:140px 0 clamp(56px,6vw,96px)}
+.back{display:inline-flex;align-items:center;gap:10px;min-height:44px;color:var(--rule)}.back:hover{color:var(--white)}
+.back::before{content:"";width:8px;height:8px;border-left:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg)}
+.btag{margin-top:clamp(36px,4vw,64px);display:flex;gap:10px;align-items:center;color:var(--rule)}
+.btag .k{background:var(--graphite);color:var(--white);border-radius:999px;padding:6px 12px}
+.blogo{margin-top:22px;height:clamp(64px,8vw,130px);display:flex;align-items:center}.blogo img{height:100%;width:auto}
+.bmeta{margin-top:clamp(28px,3vw,44px);align-items:end}
+.bmeta h1{grid-column:1/8;font-size:clamp(30px,3.2vw,52px);font-weight:500;letter-spacing:-.025em;line-height:1.1}
+.bmeta p{grid-column:8/13;color:var(--stone);font-size:17px}
+/* sections */
+.sec{padding-block:var(--pad)}
+.sh{align-items:end;margin-bottom:clamp(32px,3.6vw,56px)}
+.sh .lbl{grid-column:1/4;display:flex;gap:14px;color:var(--iron);padding-bottom:.5em}
+.sh h2{grid-column:4/13;font-size:clamp(36px,4.2vw,76px);font-weight:600;letter-spacing:-.04em;line-height:.95}
+.rows{display:flex;flex-direction:column;gap:6px}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gap);align-items:center;padding:22px;border-radius:28px;background:#F6F6F5}
+.row .n{grid-column:1/2;color:var(--iron)}
+.row h3{grid-column:2/7;font-size:clamp(24px,2.4vw,40px);font-weight:600;letter-spacing:-.03em;line-height:1.05}
+.row p{grid-column:7/13;font-size:17px;color:var(--graphite)}
+.prod{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+.prod div{aspect-ratio:4/5;border-radius:28px;background:var(--stone);display:flex;align-items:flex-end;padding:22px;color:var(--graphite)}
+.bstart{background:var(--black);color:var(--white)}
+.bstart .sh .lbl{color:var(--rule)}
+.bnav{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(40px,4vw,64px);flex-wrap:wrap}
+.bnav a{display:flex;flex-direction:column;gap:4px;min-height:44px;color:var(--stone)}.bnav a b{font-size:clamp(22px,2vw,32px);font-weight:600;color:var(--white);letter-spacing:-.02em}
+.bnav a:hover b{text-decoration:underline;text-underline-offset:4px}
+.ft{background:var(--black);color:var(--rule);padding:28px 0 36px;font-size:13px}
+@media (max-width:900px){.hdr nav{display:none}.bmeta h1,.bmeta p,.sh .lbl,.sh h2{grid-column:1/-1}.row h3{grid-column:2/-1}.row p{grid-column:2/-1}.prod{grid-template-columns:1fr 1fr}}
+
+/* r29 header in Lab Black (Diaa 2026-12-04) */
+.hdr{background:var(--black);color:var(--white)}.hdr nav a:hover{background:var(--graphite)}.hdr .cta{background:var(--white);color:var(--black)}.hdr .cta i{background:var(--black)}.hdr .cta i::before{border-color:var(--white)}.hdr :focus-visible{outline:3px solid var(--white);outline-offset:3px}
+
+/* r33 clean view (Diaa 2026-12-07: "remove the signs that say to confirm so I can see the website clearly and clean").
+   The "To confirm" chips are hidden on screen only; the markup and the open items stay in the files (mark.tbc, title text). Delete this rule to show them again. */
+mark.tbc{display:none!important}
+/* certifications page, phone: the cards' 3D entrance tilt pushed 7 px past the screen edge before they reveal; clip it */
+.pc.pg{overflow-x:clip}

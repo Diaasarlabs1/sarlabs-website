@@ -1,0 +1,82 @@
+[
+ {
+  "name": "Active Drops",
+  "slug": "active-drops",
+  "headline_en": "Seven serums. Seven hero actives. One precise ritual.",
+  "surface": "#3C2019",
+  "count": 7,
+  "photo": "../assets/lumra/img/active-drops_1400.webp",
+  "alt": "Eye Revive Serum on a mossy wood stump against an olive wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Active-Drops_ivory.svg"
+ },
+ {
+  "name": "Age Aura",
+  "slug": "age-aura",
+  "headline_en": "Youth, revealed with care.",
+  "surface": "#5F2B1D",
+  "count": 2,
+  "photo": "../assets/lumra/img/age-aura_1400.webp",
+  "alt": "Age Renewal Day Cream SPF 30+ on a stone plinth with driftwood and a dried rose, mauve wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Age-Aura_ivory.svg"
+ },
+ {
+  "name": "Biome Balance",
+  "slug": "biome-balance",
+  "headline_en": "A strong barrier is the first act of care.",
+  "surface": "#3D4224",
+  "count": 2,
+  "photo": "../assets/lumra/img/biome-balance_1400.webp",
+  "alt": "Barrier Cleansing Foam on a dark river stone with driftwood, slate wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Biome-Balance_ivory.svg"
+ },
+ {
+  "name": "Calm Veil",
+  "slug": "calm-veil",
+  "headline_en": "Sensitive skin, handled gently.",
+  "surface": "#3D4224",
+  "count": 3,
+  "photo": "../assets/lumra/img/calm-veil_1400.webp",
+  "alt": "Comfort Micellar Water on a stone plinth with a branch and pink blossom, pink wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Calm-Veil_ivory.svg"
+ },
+ {
+  "name": "Clear Balance",
+  "slug": "clear-balance",
+  "headline_en": "Clear skin starts with balance.",
+  "surface": "#282D01",
+  "count": 3,
+  "photo": "../assets/lumra/img/clear-balance_1400.webp",
+  "alt": "Renewing Gel Cleanser on a stone plinth with leaves, sage wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Clear-Balance_ivory.svg"
+ },
+ {
+  "name": "Luminous Tone",
+  "slug": "luminous-tone",
+  "headline_en": "Even tone. Even light.",
+  "surface": "#725149",
+  "count": 4,
+  "photo": "../assets/lumra/img/luminous-tone_1400.webp",
+  "alt": "Rice Bran Toner on driftwood with dried grasses, sand wall in sunlight",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Luminous-Tone_ivory.svg"
+ },
+ {
+  "name": "Root Ritual",
+  "slug": "root-ritual",
+  "headline_en": "Healthy hair begins at the root.",
+  "surface": "#282D01",
+  "count": 3,
+  "photo": "../assets/lumra/img/root-ritual_1400.webp",
+  "alt": "Anti-Hair Loss Shampoo For Dry & Damaged Hair on a terracotta plinth with driftwood and wheat",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Root-Ritual_ivory.svg"
+ },
+ {
+  "name": "Solar Veil",
+  "slug": "solar-veil",
+  "headline_en": "Protection that feels like skincare.",
+  "surface": "#5F2B1D",
+  "count": 2,
+  "photo": "../assets/lumra/img/solar-veil_1400.webp",
+  "alt": "Comfort Shield Cream SPF 50+ on a stone plinth with a red blossom, terracotta wall",
+  "icon": "../assets/lumra/svg/LUMRA_icon_Solar-Veil_ivory.svg"
+ }
+]
