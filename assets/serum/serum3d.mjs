@@ -269,7 +269,7 @@ export function mountSerum(canvas) {
     {y:.13,side:1,t:'Formula from our own R&D lab',m:'Own R&D formula'},
     {y:.42,side:1,t:'Stability-tested with its pack',m:'Stability-tested'},
     {y:.62,side:-1,t:'Label ready for your market',m:'Market-ready label'},
-    {y:.86,side:-1,t:'Made under ISO 22716 GMP',m:'ISO 22716 GMP'}];
+    {y:.912,side:-1,t:'Made under ISO 22716 GMP',m:'ISO 22716 GMP'}];
   let coEl=null, armyCv=null, armyCtx=null, countEl=null;
   if(renderEl) {
     if(!document.getElementById('serum-story-css')) {

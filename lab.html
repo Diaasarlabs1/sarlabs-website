@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script>(function(){var d=document.documentElement;d.dataset.theme="light";d.classList.add("js");
+/* the walk needs motion; with reduced motion the page stays a plain set of photos and cards */
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("live")})();</script>
+<meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>(v3_4) Cosmetics R&amp;D Lab in Istanbul for New Brands | SAR Labs</title>
+<meta name="description" content="How SAR Labs develops a cosmetic formula for your brand: formulation, approved samples, pilot batch and stability testing. Book your first meeting.">
+<link rel="canonical" href="https://sarlabs.example/lab.html">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="fetch" crossorigin href="assets/lab/d/o0.webp?v=30" media="(min-aspect-ratio: 1/1)">
+<link rel="preload" as="fetch" crossorigin href="assets/lab/m/o0.webp?v=30" media="(max-aspect-ratio: 1/1)">
+<link rel="stylesheet" href="assets/brand.css?v=r40">
+<link rel="stylesheet" href="assets/v3.css?v=1">
+<link rel="stylesheet" href="assets/theme.css?v=4">
+<script src="assets/theme.js?v=4" defer></script>
+<link rel="stylesheet" href="assets/cs2.css?v=13">
+<link rel="stylesheet" href="assets/lab.css?v=40">
+<link rel="stylesheet" href="assets/hdr_folder.css?v=r140c">
+</head>
+<body class="labp">
+<!-- PROPOSED lab.html r146 (Diaa 2026-12-18: "build and add the lab and R&D page ... creative motions while scrolling down and the lab model itself is 3D").
+     One continuous camera through Codex's Blender lab (SARLabs_RD_v12.blend), driven by the scroll. Facts come from the approved home page copy. -->
+<header class="hdr"><a class="logo" href="index.html" aria-label="SAR Labs home"><img src="assets/logo/sarlabs_logo_horizontal-1line_lab-black.svg" alt="" width="151" height="20"></a>
+<nav aria-label="Main"><a href="brands.html">Our brands</a><a href="lab.html" aria-current="page">The lab</a><a href="index.html#ways">Ways in</a><a href="index.html#how">How we work</a><a href="index.html#quality">Quality</a></nav>
+<a class="cta" href="index.html#start">Book a meeting <i aria-hidden="true"></i></a></header>
+<main>
+
+<section class="walk" id="walk" aria-labelledby="lab-h" data-sec="lab_walk">
+  <div class="stage" id="stage">
+    <div class="lh-t" id="lhT">
+      <div class="wrap">
+        <div><p class="mono who">For brand owners</p><h1 id="lab-h">The lab where your formula is made.</h1></div>
+        <div class="lh-r">
+          <p>Our R&amp;D team turns your idea into a formula and tests it before production. Scroll to see where each step happens.</p>
+          <div class="lh-a"><a class="cta big" href="index.html#start">Book a meeting<i aria-hidden="true"></i></a><a class="skip" href="#plain">See the details</a></div>
+        </div>
+      </div>
+    </div>
+    <picture class="poster"><source media="(max-aspect-ratio: 1/1)" srcset="assets/lab/m/f0000.webp"><img src="assets/lab/d/f0000.webp" alt="The SAR Labs formulation room: a steel bench with glassware, a mixer and a microscope under the SAR Labs sign" width="1600" height="900"></picture>
+    <div class="win-tab" id="winTab" aria-hidden="true"><b>The lab</b><span class="mono">3D model</span><span class="sl"></span></div>
+    <canvas id="cv" aria-hidden="true"></canvas>
+    <div class="pins" id="pins" aria-hidden="true">
+      <span class="pin" data-p="beaker" data-r="78,122"><i></i><b>Mixer</b> blends water and oil</span>
+      <span class="pin" data-p="balance" data-r="96,156"><i></i><b>Balance</b> weighs the ingredients</span>
+      <span class="pin" data-p="objective" data-r="176,220"><i></i><b>Microscope</b> shows how even the mix is</span>
+      <span class="pin" data-p="shelf" data-r="346,404"><i></i><b>Approved sample</b> the reference for every batch</span>
+      <span class="pin" data-p="vessel" data-r="488,552"><i></i><b>Pilot vessel</b> makes the small batch</span>
+      <span class="pin" data-p="ch2" data-r="642,704"><i></i><b>Chamber</b> keeps the test samples</span>
+    </div>
+
+    <h2 class="vh">Four rooms, one formula</h2>
+    <article class="rm c-am" id="room-1" data-u="2.1,3.85" aria-labelledby="r1">
+      <div class="rm-tab"><span class="mono">01</span><b>Formulation</b><span class="sl" aria-hidden="true"></span></div>
+      <div class="rm-in"><h3 id="r1">It starts on this bench.</h3>
+      <p>Start from one of our ready formulas, or develop your own with our R&amp;D team.</p>
+      <dl><div><dt>You approve</dt><dd>The plan</dd></div><div><dt>Ownership</dt><dd>Agreed in your contract</dd></div></dl></div>
+      <img loading="lazy" src="assets/lab/still_1.webp" alt="A mixer stirring a white cream in a glass beaker on the bench" width="1600" height="900">
+    </article>
+    <article class="rm c-st" id="room-2" data-u="6.0,7.5" aria-labelledby="r2">
+      <div class="rm-tab"><span class="mono">02</span><b>Sample library</b><span class="sl" aria-hidden="true"></span></div>
+      <div class="rm-in"><h3 id="r2">The sample you approve sets the standard.</h3>
+      <p>We prepare samples and you try them. The one you approve is the reference for every batch.</p>
+      <dl><div><dt>You approve</dt><dd>The final sample</dd></div><div><dt>You receive</dt><dd>The samples, to try</dd></div></dl></div>
+      <img loading="lazy" src="assets/lab/still_2.webp" alt="Shelves of labelled sample bottles in the sample library" width="1600" height="900">
+    </article>
+    <article class="rm c-ol" id="room-3" data-u="8.2,9.9" aria-labelledby="r3">
+      <div class="rm-tab"><span class="mono">03</span><b>Pilot</b><span class="sl" aria-hidden="true"></span></div>
+      <div class="rm-in"><h3 id="r3">First, a small batch.</h3>
+      <p>Before the full order, we run a small pilot batch. Production waits for your yes.</p>
+      <dl><div><dt>You approve</dt><dd>Going to production</dd></div><div><dt>You receive</dt><dd>The pilot batch</dd></div></dl></div>
+      <img loading="lazy" src="assets/lab/still_3.webp" alt="A steel pilot vessel with its control unit" width="1600" height="900">
+    </article>
+    <article class="rm c-am" id="room-4" data-u="10.35,12.42" aria-labelledby="r4">
+      <div class="rm-tab"><span class="mono">04</span><b>Stability</b><span class="sl" aria-hidden="true"></span></div>
+      <div class="rm-in"><h3 id="r4">Tested before your customers try it.</h3>
+      <p>We run the stability and safety tests, and you get the report.</p>
+      <dl><div><dt>You approve</dt><dd>The results</dd></div><div><dt>You receive</dt><dd>The test report</dd></div></dl><a class="cta rm-cta" href="index.html#start">Book a meeting<i aria-hidden="true"></i></a></div>
+      <img loading="lazy" src="assets/lab/still_4.webp" alt="Stability chambers with product jars and bottles on lit shelves" width="1600" height="900">
+    </article>
+
+    <nav class="plan" id="plan" aria-label="Rooms">
+      <svg viewBox="0 0 262 280" aria-hidden="true"><g id="planR">
+        <rect data-k="1" x="2" y="98" width="168" height="180" rx="8"/><rect data-k="2" x="2" y="2" width="82" height="92" rx="8"/>
+        <rect data-k="3" x="88" y="2" width="82" height="92" rx="8"/><rect data-k="4" x="174" y="2" width="86" height="276" rx="8"/></g>
+        </svg>
+      <button type="button" data-go="2.8" data-k="1" aria-label="01 Formulation, go to this room"><span class="mono">01</span></button>
+      <button type="button" data-go="6.7" data-k="2" aria-label="02 Sample library, go to this room"><span class="mono">02</span></button>
+      <button type="button" data-go="9.0" data-k="3" aria-label="03 Pilot, go to this room"><span class="mono">03</span></button>
+      <button type="button" data-go="11.4" data-k="4" aria-label="04 Stability, go to this room"><span class="mono">04</span></button>
+    </nav>
+  </div>
+</section>
+
+<section class="plain" id="plain" aria-labelledby="plain-h" data-sec="lab_plain">
+  <div class="wrap">
+    <ul class="facts" aria-label="Before you ask"><li><b>ISO 22716</b><span>Good manufacturing practice for cosmetics</span></li><li><b>1,000 units</b><span>Minimum order per product</span></li><li><b>NDA</b><span>Signed on request</span></li><li><b>Our own brands</b><span>BIOSAR, DERMONIC, LUMRA</span></li></ul>
+    <span class="mono k">R&amp;D, in plain words</span>
+    <h2 id="plain-h" data-fill><span class="cap"><img src="assets/lab/cap_1.webp" alt="" width="360" height="160" loading="lazy"></span> Research asks what your product should do. <span class="cap"><img src="assets/lab/cap_2.webp" alt="" width="360" height="160" loading="lazy"></span> Development turns the answer into a formula you can try, test and produce.</h2>
+    <p class="plain-p">You approve the final sample before the next stage starts.</p>
+  </div>
+</section>
+
+<section class="out" aria-labelledby="out-h" data-sec="lab_out">
+  <div class="wrap">
+    <div class="out-hd"><h2 id="out-h">What you receive from the lab.</h2><p>From the first sample to the first delivery.<span class="mono src">Pictures: 3D model of the lab</span></p></div>
+    <ol class="stack" id="stack">
+      <li class="ff c-am" style="--i:0"><div class="ff-tab"><span class="mono">01</span><b>Samples</b><span class="sl" aria-hidden="true"></span></div><div class="ff-in"><div><h3>Samples you can try.</h3><p>The next stage starts only after you approve the final sample.</p></div><img src="assets/lab/card_1.webp" alt="A row of amber dropper bottles on the steel bench, close up" width="1400" height="1120" loading="lazy"></div></li>
+      <li class="ff c-st" style="--i:1"><div class="ff-tab"><span class="mono">02</span><b>Test report</b><span class="sl" aria-hidden="true"></span></div><div class="ff-in"><div><h3>The test report.</h3><p>Stability and safety tests on your product. You see the results and approve them.</p></div><img src="assets/lab/card_2.webp" alt="Sample bottles under the light strips inside a stability chamber" width="1400" height="1120" loading="lazy"></div></li>
+      <li class="ff c-ol" style="--i:2"><div class="ff-tab"><span class="mono">03</span><b>Pilot batch</b><span class="sl" aria-hidden="true"></span></div><div class="ff-in"><div><h3>The pilot batch.</h3><p>A small run before the full order. You say yes before production starts.</p></div><img src="assets/lab/card_3.webp" alt="The pilot vessel seen from below, with its gauge and control box" width="1400" height="1120" loading="lazy"></div></li>
+      <li class="ff c-sg" style="--i:3"><div class="ff-tab"><span class="mono">04</span><b>Batch records</b><span class="sl" aria-hidden="true"></span></div><div class="ff-in"><div><h3>Records with every batch.</h3><p>Each batch is released with a certificate of analysis and its batch records.</p></div><img src="assets/lab/card_4.webp" alt="Coded sample bottles lined up on the library shelf" width="1400" height="1120" loading="lazy"></div></li>
+    </ol>
+  </div>
+</section>
+
+<section class="ask" aria-labelledby="ask-h" data-sec="lab_faq">
+  <div class="wrap ask-g">
+    <div class="ask-h"><h2 id="ask-h">Questions before your first formula.</h2><div class="lh-a"><a class="cta big" href="index.html#start">Book a meeting<i aria-hidden="true"></i></a><a class="skip" href="https://wa.me/905340885400" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div>
+    <div class="ask-l">
+      <details open><summary>Who owns the formula?<i aria-hidden="true"></i></summary><p>Formula ownership is agreed in your contract before work starts. We sign an NDA on request.</p></details>
+      <details><summary>What is the minimum order?<i aria-hidden="true"></i></summary><p>Orders start from 1,000 units per product.</p></details>
+      <details><summary>Do I need a formula to start?<i aria-hidden="true"></i></summary><p>No. Start from one of our ready formulas, or develop your own with our R&amp;D team.</p></details>
+      <details><summary>Will my batches match the sample I approved?<i aria-hidden="true"></i></summary><p>The approved sample is the reference for production. Each batch is released with a certificate of analysis and batch records.</p></details>
+      <details><summary>How long does development take?<i aria-hidden="true"></i></summary><p>It depends on the formula, the packaging, the quantity and the tests your product needs. Before work starts, you get your own plan for each stage.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="fin" id="fin" aria-labelledby="fin-h" data-sec="lab_end">
+  <div class="fin-s">
+    <picture class="f0"><source media="(max-aspect-ratio: 1/1)" srcset="assets/lab/m/n0.webp"><img src="assets/lab/d/n0.webp" alt="" width="1920" height="1080" loading="lazy"></picture>
+    <picture class="f1"><source media="(max-aspect-ratio: 1/1)" srcset="assets/lab/m/n1.webp"><img src="assets/lab/d/n1.webp" alt="" width="1920" height="1080" loading="lazy"></picture>
+    <picture class="f2"><source media="(max-aspect-ratio: 1/1)" srcset="assets/lab/m/n2.webp"><img src="assets/lab/d/n2.webp" alt="" width="1920" height="1080" loading="lazy"></picture>
+    <picture class="f3"><source media="(max-aspect-ratio: 1/1)" srcset="assets/lab/m/n3.webp"><img src="assets/lab/d/n3.webp" alt="The lab at the end of the day, with the SAR Labs sign lit" width="1920" height="1080" loading="lazy"></picture>
+    <div class="fin-c"><div class="rm-tab"><b>First meeting</b><span class="sl" aria-hidden="true"></span></div>
+      <div class="fin-in"><h2 id="fin-h">Your formula starts with a meeting.</h2><p>We go through your idea, your market, your quantities and your timing. A rough idea is enough, and you leave with a next step.</p>
+      <div class="fin-a"><a class="cta big" href="index.html#start">Book a meeting<i aria-hidden="true"></i></a><a class="wa" href="https://wa.me/905340885400" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></div>
+  </div>
+</section>
+</main>
+<footer class="ft"><div class="wrap">© 2026 SAR Labs · Pendik, Istanbul · Lab pictures are a 3D model · <a href="tel:+902162662617">+90 216 266 26 17</a></div></footer>
+<script src="assets/lab.js?v=41" defer onerror="document.documentElement.classList.remove('live')"></script>
+</body>
+</html>
