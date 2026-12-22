@@ -194,7 +194,8 @@ function links(p){   /* the text line under the picture: works even where a mail
 }
 var AREAS={"lutfi-kassar": [[20, 96, 258, 118, "tel:+905340885400", "MOBILE"], [20, 118, 258, 140, "mailto:lutfi@sar-labs.com", "E-MAIL"], [270, 96, 480, 118, "https://sar-labs.com/", "WEB"], [270, 118, 480, 140, "https://www.linkedin.com/in/lutfi-kassar/", "LINKEDIN"]], "diaa-shehab": [[20, 96, 480, 118, "mailto:diaa@sar-labs.com", "E-MAIL"], [20, 118, 480, 140, "https://sar-labs.com/", "WEB"]]};   /* from build_picture.py: x1,y1,x2,y2,link,label */
 function build(p,c,mode){
-  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',W=480,H=268,id='sarlabs-'+p.id,F='font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;';
+  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',W=480,H=268,id='sarlabs-v4-'+p.id,   /* unique per version: Gmail keeps an old map when a new signature is pasted over it */
+      F='font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;';
   function area(c4,href,alt){return '<area shape="rect" coords="'+c4.join(',')+'" href="'+esc(href)+'" alt="'+esc(alt)+'" target="_blank">';}
   var a=AREAS[p.id].map(function(x){return area(x.slice(0,4),x[4],x[5].charAt(0)+x[5].slice(1).toLowerCase());}).join('')+area([0,0,W,96],WEB,'SAR Labs')+area([0,146,W,H],WEB,'SAR Labs');
   var alt=p.name+', '+p.title+', SAR Labs. '+(p.mobile?p.mobile+', ':'')+p.email;
