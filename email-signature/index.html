@@ -200,7 +200,7 @@ function build(p,c,mode){
   var a=AREAS[p.id].map(function(x){return area(x.slice(0,4),x[4],x[5].charAt(0)+x[5].slice(1).toLowerCase());}).join('')+area([0,0,W,96],WEB,'SAR Labs')+area([0,146,W,H],WEB,'SAR Labs');
   var alt=p.name+', '+p.title+', SAR Labs. '+(p.mobile?p.mobile+', ':'')+p.email;
   var pic=mode==='off'?'<span style="'+F+'">'+esc(alt)+'</span>'
-    :'<img src="'+base+p.id+'/'+c+'.png" width="'+W+'" height="'+H+'" border="0" usemap="#'+id+'" alt="'+esc(alt)+'" style="border:0;width:'+W+'px;height:'+H+'px;'+F+'">';
+    :'<img src="'+base+p.id+'/'+c+'.png" width="'+W+'" height="'+H+'" border="0" usemap="#'+id+'" alt="'+esc(alt)+'" style="border:0;width:'+W+'px;min-width:'+W+'px;max-width:none;height:'+H+'px;'+F+'">'   /* min-width: an app must not shrink the picture alone, or the clickable areas would no longer match */;
   return '<div>'+(mode==='off'?pic:'<a href="'+WEB+'" target="_blank">'+pic+'</a>')+'</div><div style="'+F+'color:#7C7590;">'+
     links(p).map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" style="color:#7C7590;">'+l[0]+'</a>';}).join(' &nbsp;·&nbsp; ')+'</div>'+
     (mode==='off'?'':'<map name="'+id+'">'+a+'</map>');
