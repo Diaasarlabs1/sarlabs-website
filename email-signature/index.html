@@ -67,10 +67,10 @@ button.cta:hover{transform:translateY(-1px)}
 dl{margin:24px 0 0;font-size:15px}dl div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:6px 0}dt{color:var(--graphite)}dd{margin:0;overflow-wrap:anywhere}
 button.ghost{border:0;cursor:pointer;background:transparent;box-shadow:inset 0 0 0 2px var(--black);color:var(--black);font:600 16px/1 var(--sans);padding:0 24px;border-radius:999px;min-height:58px}
 .status{margin:14px 0 0;min-height:1.5em}.form .actions{gap:10px}.form .cta,.form .ghost{width:100%;justify-content:space-between}
-summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0;border-radius:8px}details p{margin:0 0 14px;color:var(--rule)}details+details{border-top:2px solid rgba(237,237,236,.16)}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0;border-radius:8px}details p{margin:0 0 14px;color:var(--rule)}details ol{margin:0 0 14px}details+details{border-top:2px solid rgba(237,237,236,.16)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:960px){.two{grid-template-columns:1fr}}
-@media (max-width:560px){.f>.body{padding:24px 18px 26px}.stage{padding:20px 14px 24px}.hero h1{font-size:48px}#out,#outDark,#outOff{zoom:.8}}
+@media (max-width:560px){.f>.body{padding:24px 18px 26px}.stage{padding:20px 14px 24px}.hero h1{font-size:48px}#out,#outDark,#outOff{zoom:.6}}
 .f.steps,.f.phone{--c:var(--black);color:var(--white)}
 .f.steps b,.f.phone b{color:var(--white)}
 .f.steps :focus-visible,.f.phone :focus-visible,.f.dark :focus-visible{outline-color:var(--white)}
@@ -117,7 +117,7 @@ footer{margin:36px 8px 0;color:var(--iron)}
         <select id="design"></select>
         <dl id="facts"></dl>
         <div class="actions">
-          <button id="copy" class="cta" type="button">Copy signature<i aria-hidden="true"></i></button>
+          <button id="copy" class="cta" type="button"><span>Copy signature</span><i aria-hidden="true"></i></button>
           <button id="code" class="ghost" type="button">Copy HTML code</button>
         </div>
         <p class="status" id="status" role="status"></p>
@@ -142,7 +142,13 @@ footer{margin:36px 8px 0;color:var(--iron)}
     <div class="f steps">
       <div class="tab"><span class="mono">03</span>Put it into your mail app</div>
       <div class="body">
-        <details open><summary>Gmail</summary><p>On a computer: gear icon, <b>See all settings</b>, <b>General</b>, <b>Signature</b>, <b>Create new</b>. Paste, choose it under <b>Signature defaults</b>, then <b>Save changes</b>.</p></details>
+        <details open><summary>Gmail, on a computer</summary>
+          <ol>
+            <li><span>Gear icon, <b>See all settings</b>, <b>General</b>, then scroll to <b>Signature</b>.</span></li>
+            <li><span><b>Create new</b>, give it a name, click inside the box and press Ctrl + V. The box is small, so you see only the top of the signature.</span></li>
+            <li><span>Under <b>Signature defaults</b>, choose it for new e-mails and for replies. If this stays on <b>No signature</b>, nothing appears in your e-mails.</span></li>
+            <li><span>Scroll to the end of the page and press <b>Save changes</b>.</span></li>
+          </ol></details>
         <details><summary>Outlook, new and on the web</summary><p>Gear icon, <b>Accounts</b>, <b>Signatures</b>, <b>New signature</b>. Paste and save, then set it for new messages and replies.</p></details>
         <details><summary>Outlook, classic on Windows</summary><p><b>File</b>, <b>Options</b>, <b>Mail</b>, <b>Signatures</b>, <b>New</b>. Paste with Ctrl + V and press <b>OK</b>.</p></details>
         <details><summary>Apple Mail on a Mac</summary><p><b>Mail</b>, <b>Settings</b>, <b>Signatures</b>, plus. Untick <b>Always match my default message font</b>, then paste.</p></details>
@@ -175,7 +181,7 @@ footer{margin:36px 8px 0;color:var(--iron)}
 </div>
 <script>
 /* One signature = one whole picture (clickable areas inside it) and one line of text links. No table: some editors add borders and gaps to table cells. */
-var HOST='https://diaasarlabs1.github.io/sarlabs-website/email-signature/v3/';   /* fixed address: sent mails point here, never move or overwrite */
+var HOST='https://diaasarlabs1.github.io/sarlabs-website/email-signature/v4/';   /* fixed address: sent mails point here, never move or overwrite */
 var WEB='https://sar-labs.com/';
 var TEAM=[{"id":"lutfi-kassar","name":"Lutfi Kassar","title":"Marketing & Business Development","mobile":"+90 534 088 54 00","email":"lutfi@sar-labs.com","linkedin":"https://www.linkedin.com/in/lutfi-kassar/"},
  {"id":"diaa-shehab","name":"Diaa Shehab","title":"Digital Marketing & Design Manager","mobile":"","email":"diaa@sar-labs.com","linkedin":""}];
@@ -186,24 +192,22 @@ function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').repl
 function links(p){   /* the text line under the picture: works even where a mail app ignores the areas inside the picture */
   return [p.mobile&&['Call','tel:'+p.mobile.replace(/[^+\d]/g,'')],['E-mail','mailto:'+p.email],['Website',WEB],p.linkedin&&['LinkedIn',p.linkedin]].filter(Boolean);
 }
+var AREAS={"lutfi-kassar": [[20, 96, 258, 118, "tel:+905340885400", "MOBILE"], [20, 118, 258, 140, "mailto:lutfi@sar-labs.com", "E-MAIL"], [270, 96, 480, 118, "https://sar-labs.com/", "WEB"], [270, 118, 480, 140, "https://www.linkedin.com/in/lutfi-kassar/", "LINKEDIN"]], "diaa-shehab": [[20, 96, 480, 118, "mailto:diaa@sar-labs.com", "E-MAIL"], [20, 118, 480, 140, "https://sar-labs.com/", "WEB"]]};   /* from build_picture.py: x1,y1,x2,y2,link,label */
 function build(p,c,mode){
-  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',h=p.mobile?460:432,y=152,id='sarlabs-'+p.id,F='font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:20px;';
-  function area(x1,y1,x2,y2,href,alt){return '<area shape="rect" coords="'+[x1,y1,x2,y2].join(',')+'" href="'+esc(href)+'" alt="'+esc(alt)+'" target="_blank">';}
-  var a='';if(p.mobile){a+=area(0,y,360,y+28,links(p)[0][1],'Call '+p.mobile);y+=28;}
-  a+=area(0,y,360,y+28,'mailto:'+p.email,'E-mail '+p.email);y+=28;
-  a+=p.linkedin?area(0,y,180,y+28,WEB,'sar-labs.com')+area(180,y,360,y+28,p.linkedin,'LinkedIn'):area(0,y,360,y+28,WEB,'sar-labs.com');
-  a+=area(0,0,360,152,WEB,'SAR Labs')+area(0,y+28,360,h,WEB,'SAR Labs');
+  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',W=480,H=268,id='sarlabs-'+p.id,F='font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;';
+  function area(c4,href,alt){return '<area shape="rect" coords="'+c4.join(',')+'" href="'+esc(href)+'" alt="'+esc(alt)+'" target="_blank">';}
+  var a=AREAS[p.id].map(function(x){return area(x.slice(0,4),x[4],x[5].charAt(0)+x[5].slice(1).toLowerCase());}).join('')+area([0,0,W,96],WEB,'SAR Labs')+area([0,146,W,H],WEB,'SAR Labs');
   var alt=p.name+', '+p.title+', SAR Labs. '+(p.mobile?p.mobile+', ':'')+p.email;
   var pic=mode==='off'?'<span style="'+F+'">'+esc(alt)+'</span>'
-    :'<img src="'+base+p.id+'/'+c+'.png" width="360" height="'+h+'" border="0" usemap="#'+id+'" alt="'+esc(alt)+'" style="border:0;width:360px;height:'+h+'px;'+F+'">';
-  return '<div>'+(mode==='off'?pic:'<a href="'+WEB+'" target="_blank">'+pic+'</a>')+'</div><div style="'+F+'">'+
+    :'<img src="'+base+p.id+'/'+c+'.png" width="'+W+'" height="'+H+'" border="0" usemap="#'+id+'" alt="'+esc(alt)+'" style="border:0;width:'+W+'px;height:'+H+'px;'+F+'">';
+  return '<div>'+(mode==='off'?pic:'<a href="'+WEB+'" target="_blank">'+pic+'</a>')+'</div><div style="'+F+'color:#7C7590;">'+
     links(p).map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" style="color:#7C7590;">'+l[0]+'</a>';}).join(' &nbsp;·&nbsp; ')+'</div>'+
     (mode==='off'?'':'<map name="'+id+'">'+a+'</map>');
 }
 function person(){return TEAM[+$('preset').value];}
 function finalHtml(){return build(person(),$('design').value,'final');}
 function plainText(){var p=person();return [p.name,p.title,"SAR Labs · The brand owner's lab.",p.mobile&&'M '+p.mobile,'E '+p.email,'W sar-labs.com',p.linkedin&&'LinkedIn '+p.linkedin].filter(Boolean).join('\n');}
-function say(t,ok){$('status').className='status'+(ok?' ok':'');$('status').textContent=t;}
+var back;function say(t,ok){var b=$('copy').firstElementChild;clearTimeout(back);b.textContent=ok?'Copied':'Copy signature';if(ok)back=setTimeout(function(){b.textContent='Copy signature';},2500);$('status').className='status'+(ok?' ok':'');$('status').textContent=t;}
 function render(){
   var p=person(),c=$('design').value;$('out').innerHTML=build(p,c);$('outDark').innerHTML=build(p,c);$('outOff').innerHTML=build(p,c,'off');$('plain').value=plainText();
   $('facts').innerHTML=[['Name',p.name],['Title',p.title],['Mobile',p.mobile||'Not added'],['E-mail',p.email],['LinkedIn',p.linkedin?'Linked':'Not added']].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';}).join('');
