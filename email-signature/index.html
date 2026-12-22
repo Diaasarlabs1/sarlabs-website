@@ -64,13 +64,17 @@ button.cta:hover{transform:translateY(-1px)}
 .status{font-size:15px;color:var(--graphite);max-width:32em}
 .status.ok{color:var(--black);font-weight:500}
 .status.warn{color:var(--amethyst);font-weight:600}
+dl{margin:24px 0 0;font-size:15px}dl div{display:grid;grid-template-columns:86px 1fr;gap:8px;padding:6px 0}dt{color:var(--graphite)}dd{margin:0;overflow-wrap:anywhere}
+button.ghost{border:0;cursor:pointer;background:transparent;box-shadow:inset 0 0 0 2px var(--black);color:var(--black);font:600 16px/1 var(--sans);padding:0 24px;border-radius:999px;min-height:58px}
+.status{margin:14px 0 0;min-height:1.5em}.form .actions{gap:10px}.form .cta,.form .ghost{width:100%;justify-content:space-between}
+summary{cursor:pointer;font-weight:600;font-size:17px;padding:13px 0;border-radius:8px}details p{margin:0 0 14px;color:var(--rule)}details+details{border-top:2px solid rgba(237,237,236,.16)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
 @media (max-width:960px){.two{grid-template-columns:1fr}}
 @media (max-width:560px){.f>.body{padding:24px 18px 26px}.stage{padding:20px 14px 24px}.hero h1{font-size:48px}#out,#outDark,#outOff{zoom:.82}}
 .f.steps,.f.phone{--c:var(--black);color:var(--white)}
 .f.steps b,.f.phone b{color:var(--white)}
 .f.steps :focus-visible,.f.phone :focus-visible,.f.dark :focus-visible{outline-color:var(--white)}
-.f.steps .hint,.f.phone .hint{color:var(--rule)}
+.f.steps .hint,.f.phone .hint,.f.phone label{color:var(--rule)}
 .f.steps ol li{border-top-color:rgba(237,237,236,.16)}
 .f.steps ol li::before{color:var(--rule)}
 .f.steps code{background:#2A2929;color:var(--white)}
@@ -100,65 +104,56 @@ footer{margin:36px 8px 0;color:var(--iron)}
       <p class="mono eyebrow">For the SAR Labs team</p>
       <h1>Your e-mail signature.</h1>
     </div>
-    <p>Pick your name, check your details and copy. The signature pastes into Gmail as live text, in the brand colours.</p>
+    <p>Pick your name and a colour, then copy. It looks the same in every mail app, and every link works.</p>
   </section>
 
   <div class="grid">
     <div class="f form">
-      <div class="tab"><span class="mono">01</span>Your details</div>
+      <div class="tab"><span class="mono">01</span>Your signature</div>
       <div class="body">
         <label for="preset" class="mono">Team member</label>
         <select id="preset"></select>
-        <label for="name" class="mono">Name</label>
-        <input id="name" autocomplete="off">
-        <label for="title" class="mono">Job title</label>
-        <input id="title" autocomplete="off">
-        <label for="mobile" class="mono">Mobile</label>
-        <input id="mobile" autocomplete="off" inputmode="tel">
-        <label for="email" class="mono">E-mail</label>
-        <input id="email" autocomplete="off" inputmode="email">
-        <label for="linkedin" class="mono">LinkedIn address (optional)</label>
-        <input id="linkedin" autocomplete="off" inputmode="url">
         <label for="design" class="mono">Colour</label>
         <select id="design"></select>
-        <p class="hint">The company lines (website, address, services) are the same for everyone and are not edited here.</p>
+        <dl id="facts"></dl>
+        <div class="actions">
+          <button id="copy" class="cta" type="button">Copy signature<i aria-hidden="true"></i></button>
+          <button id="code" class="ghost" type="button">Copy HTML code</button>
+        </div>
+        <p class="status" id="status" role="status"></p>
+        <p class="hint">Your details are drawn into the signature, so they look the same in every mail app. To change them or add a colleague, ask the design team.</p>
       </div>
     </div>
 
     <div class="f pre">
       <div class="tab"><span class="mono">02</span>Preview</div>
       <div class="body">
-        <p class="cap mono">Light · Gmail on the web</p>
+        <p class="cap mono">Light</p>
         <div class="stage"><p class="mail">Best regards,</p><div id="out"></div></div>
-        <p class="cap mono">Dark · a phone in dark mode (simulated)</p>
+        <p class="cap mono">Dark mode</p>
         <div class="stage dark"><p class="mail">Best regards,</p><div id="outDark"></div></div>
-        <p class="cap mono">Images off · the logo is the only picture (simulated)</p>
+        <p class="cap mono">Pictures blocked by the reader (simulated)</p>
         <div class="stage"><p class="mail">Best regards,</p><div id="outOff"></div></div>
-        <div class="actions">
-          <button id="copy" class="cta" type="button">Copy signature<i aria-hidden="true"></i></button>
-          <span class="status" id="status" role="status"></span>
-        </div>
       </div>
     </div>
   </div>
 
   <div class="two">
     <div class="f steps">
-      <div class="tab"><span class="mono">03</span>Put it into Gmail</div>
+      <div class="tab"><span class="mono">03</span>Put it into your mail app</div>
       <div class="body">
-        <ol>
-          <li><span>Press <b>Copy signature</b>. Do not copy the preview with the mouse.</span></li>
-          <li><span>In Gmail on a computer: the gear icon, <b>See all settings</b>, tab <b>General</b>, section <b>Signature</b>.</span></li>
-          <li><span>Press <b>Create new</b>, name it <code>SAR Labs 2026</code>, click inside the box and paste (Ctrl + V).</span></li>
-          <li><span>Under <b>Signature defaults</b> choose it for new e-mails and replies, then <b>Save changes</b>.</span></li>
-          <li><span>Send yourself one e-mail and open it on your phone to check.</span></li>
-        </ol>
+        <details open><summary>Gmail</summary><p>On a computer: gear icon, <b>See all settings</b>, <b>General</b>, <b>Signature</b>, <b>Create new</b>. Paste, choose it under <b>Signature defaults</b>, then <b>Save changes</b>.</p></details>
+        <details><summary>Outlook, new and on the web</summary><p>Gear icon, <b>Accounts</b>, <b>Signatures</b>, <b>New signature</b>. Paste and save, then set it for new messages and replies.</p></details>
+        <details><summary>Outlook, classic on Windows</summary><p><b>File</b>, <b>Options</b>, <b>Mail</b>, <b>Signatures</b>, <b>New</b>. Paste with Ctrl + V and press <b>OK</b>.</p></details>
+        <details><summary>Apple Mail on a Mac</summary><p><b>Mail</b>, <b>Settings</b>, <b>Signatures</b>, plus. Untick <b>Always match my default message font</b>, then paste.</p></details>
+        <details><summary>Mail on iPhone and iPad</summary><p>Send yourself an e-mail with the signature. Open it on the phone, select and copy the signature, then paste it in <b>Settings</b>, <b>Apps</b>, <b>Mail</b>, <b>Signature</b>. If it loses its look, shake the phone and tap <b>Undo</b>.</p></details>
+        <details><summary>Any other app</summary><p>Paste it into the signature box. If the app asks for HTML or source code, use <b>Copy HTML code</b> instead.</p></details>
       </div>
     </div>
     <div class="f phone">
-      <div class="tab"><span class="mono">04</span>Phone (Gmail app)</div>
+      <div class="tab"><span class="mono">04</span>Gmail app on a phone</div>
       <div class="body">
-        <p class="hint" style="margin:0 0 14px">The Gmail app only takes a plain-text signature. In the app: Settings, your account, Mobile signature, then paste this.</p>
+        <p class="hint" style="margin:0 0 14px">This app only takes a plain-text signature. In the app: Settings, your account, Mobile signature, then paste this.</p>
         <label for="plain" class="mono" style="margin-top:0">Plain-text signature</label>
         <textarea id="plain" readonly rows="7"></textarea>
       </div>
@@ -169,170 +164,64 @@ footer{margin:36px 8px 0;color:var(--iron)}
     <div class="tab"><span class="mono">05</span>How it is built</div>
     <div class="body">
       <div class="spec">
-        <p><b>Live text</b>Name, contacts and address are text, so they copy, wrap and stay readable with images off.</p>
-        <p><b>Folders</b>The website's folder tabs and curved shoulders, drawn with rounded table cells, 360 px wide.</p>
-        <p><b>Colours</b>Smoky Amethyst, Dusty Steel Blue and Olivine Grey with their approved tint steps and text pairs.</p>
-        <p><b>Logo</b>One small image at a fixed address on the website host. Never move or delete it: sent mails point at it.</p>
+        <p><b>Same everywhere</b>The signature is made of pictures, so mail apps cannot change its colours, corners or typeface.</p>
+        <p><b>Working links</b>Each row is its own picture with its own link: call, e-mail, website and LinkedIn.</p>
+        <p><b>Pictures blocked</b>Every row has a text version, so the name and contacts can still be read and tapped.</p>
+        <p><b>Fixed addresses</b>Never move or delete the pictures online: every e-mail already sent points at them.</p>
       </div>
     </div>
   </div>
   <footer class="mono">SAR Labs · The brand owner's lab.</footer>
 </div>
 <script>
-/* ---- configuration: the same for every team member ---- */
-var COMPANY = {
-  web: 'sar-labs.com',
-  webUrl: 'https://sar-labs.com/',
-  tagline: "The brand owner's lab.",
-  address1: 'Yenişehir Mah., Mustafa Akyol Sk., MVK İş Merkezi A1 Blok No: 186',
-  address2: '34912 Pendik / İstanbul, Türkiye'
-};
-/* The brand image of each design. `url` is its public https address: empty = not hosted yet (the preview then
-   uses the local file, and a copied signature would carry an address Gmail cannot show).
-   The plate is hosted on the company Google Drive (file SAR-Labs_email-signature-plate_amethyst_504x174.png,
-   shared with anyone who has the link, 2026-12-21). Deleting or unsharing a hosted file breaks the logo in
-   every signature already in use. Move the files to sar-labs.com when the new site is live. */
-var DESIGNS = {
-  'amethyst': { label: '1 · Smoky Amethyst' },
-  'steel':    { label: '2 · Dusty Steel Blue' },
-  'olive':    { label: '3 · Olivine Grey' }
-};
-/* Solid drawers (Gmail drops CSS gradients) stepping through the brand colours, approved text pairs (Brand Pack design.yaml palette + approved_pairs); from variants.py, which also made the shoulders. */
-var V = {"amethyst": {"d": [["#342A48", "#342A48"], ["#433A57", "#433A57"], ["#58506B", "#58506B"]], "ink": ["#EDEDEC", "#EDEDEC", "#EDEDEC"], "lab": ["#BCB8C7", "#BCB8C7", "#D4D1DC"]}, "steel": {"d": [["#7A98B3", "#7A98B3"], ["#A3BED6", "#A3BED6"], ["#BED6EC", "#BED6EC"]], "ink": ["#131313", "#131313", "#131313"], "lab": ["#232D35", "#232D35", "#232D35"]}, "olive": {"d": [["#CCD5BC", "#CCD5BC"], ["#E3ECD4", "#E3ECD4"], ["#EFF7E1", "#EFF7E1"]], "ink": ["#131313", "#131313", "#131313"], "lab": ["#54564F", "#54564F", "#54564F"]}};
-/* Only images: the folder shoulders (2x PNG) and the logo in the header tab. All text is live.
-   PIECES_URL = the public https folder that holds assets/ once hosted; empty = local preview, Copy blocked. */
-/* The logo: a fixed public address (never overwrite or delete it: every signature already sent points at it). Empty = SAR Labs in text. */
-var PIECES_URL = 'https://diaasarlabs1.github.io/sarlabs-website/email-signature/v1/';
-var DEFAULT_DESIGN = 'amethyst';
-
-/* Public copy: mobile numbers and LinkedIn are typed by each person, not stored on the open web. */
-var TEAM = [
-  { name: 'Lutfi Kassar', title: 'Marketing & Business Development', mobile: '+90 ', email: 'lutfi@sar-labs.com', linkedin: '' },
-  { name: 'Yiğit Kassar', title: 'Export Sales Manager', mobile: '+90 ', email: 'yigit@sar-labs.com', linkedin: '' },
-  { name: 'Talip', title: '', mobile: '+90 ', email: 'talip@sar-labs.com', linkedin: '' },
-  { name: 'Diaa Shehab', title: 'Digital Marketing & Design Manager', mobile: '', email: 'diaa@sar-labs.com', linkedin: '' },
-  { name: '', title: '', mobile: '+90 ', email: '@sar-labs.com', linkedin: '' }
-];
-
-function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function telHref(s){return 'tel:' + String(s).replace(/[^+\d]/g,'');}
-
-/* The signature: stacked drawers in the brand colours, closed by the website header. 360 px.
-   No pictures at all: the folder shoulders are drawn with rounded table cells, so Gmail keeps it as live text.
-   The logo appears only when PIECES_URL points at the hosted logo; until then the header says SAR Labs in text. */
-function build(p, key, mode){
-  var v = V[key], d = v.d, n = d.length;
-  var F = "font-family:Arial,Helvetica,sans-serif;", M = "font-family:Consolas,Menlo,'Courier New',monospace;";
-  var T = '<table cellpadding="0" cellspacing="0" border="0"';
-  function bgc(c){ return c ? ' bgcolor="' + c + '" style="background-color:' + c + '"' : ''; }
-  /* tab + shoulder: the tab has a round top-right corner; the shoulder is the folder behind with a round bottom-left corner,
-     so the drawer colour shows through in a curve (website folder shape, drawn in CSS) */
-  function drawer(k, tabHtml, pos, tabW, body, behind){
-    var top = d[k][0], bottom = d[k][1], bb = bgc(behind), rest = 360 - pos - tabW - 40;
-    var tab = '<td width="' + tabW + '" height="30" valign="bottom"' + bb + '><div style="background-color:' + top + ';border-radius:' + (pos ? 16 : 16) + 'px 16px 0 0;padding:0 0 0 18px;height:30px;line-height:30px;white-space:nowrap">' + tabHtml + '</div></td>';
-    var sh = behind
-      ? '<td width="40" height="30" bgcolor="' + top + '" style="background-color:' + top + '"><div style="background-color:' + behind + ';border-radius:0 0 0 22px;height:30px;line-height:30px;font-size:1px">&nbsp;</div></td>'
-      : '<td width="40" height="30"></td>';
-    var a = pos ? '<td width="' + pos + '"' + bb + '></td>' : '', z = rest > 0 ? '<td width="' + rest + '"' + bb + '></td>' : '';
-    var cols = (pos ? 1 : 0) + 2 + (rest > 0 ? 1 : 0);
-    var grad = 'background-color:' + top + ';background-image:linear-gradient(180deg,' + top + ',' + bottom + ');';
-    return T + ' width="360" style="border-collapse:collapse;width:360px"><tr>' + a + tab + sh + z + '</tr>' +
-      '<tr><td colspan="' + cols + '"' + bb + '><div style="' + grad + 'border-radius:' + (pos ? 20 : 0) + 'px ' + (behind || rest > 0 ? 20 : 20) + 'px 0 0;padding:14px 22px 20px">' + body + '</div></td></tr></table>';
+/* One signature = a plain table of pictures, one link per row. No backgrounds, corners, fonts or CSS that a mail app could change. */
+var HOST='https://diaasarlabs1.github.io/sarlabs-website/email-signature/v2/';   /* fixed address: sent mails point here, never move or overwrite */
+var WEB='https://sar-labs.com/';
+var TEAM=[{"id":"lutfi-kassar","name":"Lutfi Kassar","title":"Marketing & Business Development","mobile":"+90 534 088 54 00","email":"lutfi@sar-labs.com","linkedin":"https://www.linkedin.com/in/lutfi-kassar/"},
+ {"id":"diaa-shehab","name":"Diaa Shehab","title":"Digital Marketing & Design Manager","mobile":"","email":"diaa@sar-labs.com","linkedin":""}];
+var SOON=["Yiğit Kassar","Talip"];
+var COLOURS={amethyst:['Smoky Amethyst','#433A57','#EDEDEC'],steel:['Dusty Steel Blue','#A3BED6','#131313'],olive:['Olivine Grey','#E3ECD4','#131313']};
+var $=function(id){return document.getElementById(id);};
+function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+function build(p,c,mode){
+  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',bg=COLOURS[c][1],ink=COLOURS[c][2];
+  function cell(dir,name,w,h,href,alt,flat,span){
+    var col=flat?'color:'+ink+';':'',f=col+'font-family:Arial,Helvetica,sans-serif;font-size:13px;line-height:18px;text-decoration:none;';
+    var inner=mode==='off'?'<span style="display:block;padding:3px 10px;'+f+'">'+esc(alt)+'</span>'
+      :'<img src="'+base+dir+'/'+c+'-'+name+'.png" width="'+w+'" height="'+h+'" border="0" alt="'+esc(alt)+'" style="display:block;border:0;'+f+'">';
+    return '<td width="'+w+'"'+(span?' colspan="2"':'')+(flat?' bgcolor="'+bg+'"':'')+' valign="top" style="padding:0;"><a href="'+esc(href)+'" target="_blank" style="'+f+'">'+inner+'</a></td>';
   }
-  function tab(k, num, word){ return '<span style="' + M + 'font-size:10.5px;color:' + v.lab[k] + '">' + num + '</span>&nbsp;&nbsp;<span style="' + F + 'font-size:13px;font-weight:bold;color:' + v.ink[k] + '">' + word + '</span>'; }
-  /* the icon mark on the top tab: white on dark drawers, black on light ones; text when images are off or not hosted */
-  function iconTab(){
-    var white = v.ink[0] !== '#131313';
-    if (!PIECES_URL || mode === 'noimg') return '<span style="' + F + 'font-size:13px;font-weight:bold;color:' + v.ink[0] + '">SAR Labs</span>';
-    return '<a href="' + COMPANY.webUrl + '" style="display:block;padding-top:7px;text-decoration:none;line-height:0"><img src="' + PIECES_URL + 'sarlabs-icon-' + (white ? 'white' : 'black') + '-28@3x.png" width="28" height="16" alt="SAR Labs" style="display:block;border:0;' + F + 'font-size:12px;font-weight:bold;color:' + v.ink[0] + '"></a>';
-  }
-  function rows(k){
-    var A = 'color:' + v.ink[k] + ';text-decoration:none;', r = '';
-    function row(l, val){ r += '<tr><td width="62" valign="top" style="padding:0 8px 4px 0"><span style="' + M + 'font-size:10.5px;letter-spacing:.06em;color:' + v.lab[k] + '">' + l + '</span></td><td valign="top" style="' + F + 'font-size:13px;line-height:18px;color:' + v.ink[k] + ';padding:0 0 4px">' + val + '</td></tr>'; }
-    if (p.mobile) row('MOBILE', '<a href="' + telHref(p.mobile) + '" style="' + A + '">' + esc(p.mobile).replace(/ /g, '&nbsp;') + '</a>');
-    if (p.email) row('E-MAIL', '<a href="mailto:' + esc(p.email) + '" style="' + A + '">' + esc(p.email) + '</a>');
-    row('WEB', '<a href="' + COMPANY.webUrl + '" style="' + A + '">' + COMPANY.web + '</a>' + (p.linkedin ? '<span style="color:' + v.lab[k] + '">&nbsp;·&nbsp;</span><a href="' + esc(p.linkedin) + '" style="' + A + '">LinkedIn</a>' : ''));
-    return T + '>' + r + '</table>';
-  }
-  var out =
-    drawer(0, tab(0, '01', 'SAR Labs team'), 0, 168,
-      '<div style="' + F + 'font-size:22px;line-height:25px;font-weight:bold;letter-spacing:-.5px;color:' + v.ink[0] + '">' + esc(p.name) + '</div>' +
-      '<div style="' + F + 'font-size:13px;line-height:18px;color:' + v.ink[0] + ';padding-top:3px">' + esc(p.title) + '</div>', null) +
-    drawer(1, tab(1, '02', 'Direct line'), 96, 136, rows(1), d[0][1]) +
-    drawer(2, tab(2, '03', 'Lab and factory'), 160, 156,
-      '<div style="' + F + 'font-size:11px;line-height:16px;color:' + v.ink[2] + '"><b>SAR Labs</b><br>' + esc(COMPANY.address1).replace('Sk., ', 'Sk.,<br>') + '<br>' + esc(COMPANY.address2) + '</div>', d[1][1]);
-  var hb = d[n - 1][1];
-  var logo = (PIECES_URL && mode !== 'noimg')
-    ? '<a href="' + COMPANY.webUrl + '" style="display:block;text-decoration:none;color:#EDEDEC"><img src="' + PIECES_URL + 'sarlabs-logo-white-136@3x.png" width="136" height="19" alt="SAR Labs" style="display:block;border:0;' + F + 'font-size:13px;font-weight:bold;color:#EDEDEC"></a>'
-    : '<a href="' + COMPANY.webUrl + '" style="' + F + 'font-size:14px;font-weight:bold;color:#EDEDEC;text-decoration:none;letter-spacing:.5px">SAR Labs<sup style="font-size:8px">®</sup></a>';
-  out += T + ' width="360" style="border-collapse:collapse;width:360px"><tr>' +
-    '<td width="172" height="30" valign="bottom"' + bgc(hb) + '><div style="background-color:#131313;border-radius:20px 16px 0 0;padding:' + (PIECES_URL && mode !== 'noimg' ? '6px 0 0 18px;height:24px;line-height:19px' : '0 0 0 18px;height:30px;line-height:30px') + '">' + logo + '</div></td>' +
-    '<td width="40" height="30" bgcolor="#131313" style="background-color:#131313"><div style="background-color:' + hb + ';border-radius:0 0 0 22px;height:30px;line-height:30px;font-size:1px">&nbsp;</div></td><td width="148"' + bgc(hb) + '></td></tr>' +
-    '<tr><td colspan="3"' + bgc(hb) + '><div style="background-color:#131313;border-radius:0 20px 0 0;height:20px;line-height:20px;font-size:1px">&nbsp;</div></td></tr>' +
-    '<tr><td colspan="3"><div style="background-color:#131313;border-radius:0 0 20px 20px;padding:0 20px 16px;text-align:right;' + F + 'font-size:11px;line-height:16px;color:#BCB8C7">' +
-      'Private label&nbsp;&nbsp;·&nbsp;&nbsp;Custom formulation&nbsp;&nbsp;·&nbsp;&nbsp;Contract manufacturing</div></td></tr></table>';
-  return '<div style="width:360px;max-width:360px">' + out + '</div>';
+  var r='<tr>'+cell(p.id,'head',360,152,WEB,p.name+', '+p.title+', SAR Labs',0,1)+'</tr>';
+  if(p.mobile)r+='<tr>'+cell(p.id,'mobile',360,28,'tel:'+p.mobile.replace(/[^+\d]/g,''),'Mobile '+p.mobile,1,1)+'</tr>';
+  r+='<tr>'+cell(p.id,'email',360,28,'mailto:'+p.email,'E-mail '+p.email,1,1)+'</tr>';
+  r+='<tr>'+(p.linkedin?cell('shared','web-half',180,28,WEB,'Web sar-labs.com',1,0)+cell('shared','linkedin',180,28,p.linkedin,'LinkedIn',1,0):cell('shared','web',360,28,WEB,'Web sar-labs.com',1,1))+'</tr>';
+  r+='<tr>'+cell('shared','address',360,140,WEB,'SAR Labs, lab and factory: Yenişehir Mah., Mustafa Akyol Sk., MVK İş Merkezi A1 Blok No: 186, 34912 Pendik / İstanbul, Türkiye',1,1)+'</tr>';
+  r+='<tr>'+cell('shared','bar',360,84,WEB,'SAR Labs. Private label, custom formulation, contract manufacturing',0,1)+'</tr>';
+  return '<table width="360" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;">'+r+'</table>';
 }
-
-var $ = function(id){return document.getElementById(id);};
-function person(){
-  var m = $('mobile').value.trim(), e = $('email').value.trim(), l = $('linkedin').value.trim();
-  if (m.replace(/\D/g, '').length < 10) m = '';                 /* "+90 " alone is not a number */
-  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)) e = '';          /* "@sar-labs.com" alone is not an address */
-  if (l && !/^https?:\/\//i.test(l)) l = 'https://' + l.replace(/^\/+/, '');
-  return {name:$('name').value.trim(), title:$('title').value.trim(), mobile:m, email:e, linkedin:l};
-}
-function missing(){ var p = person(), miss = [];
-  if (!p.name || p.name.indexOf(' ') < 0) miss.push('full name');
-  if (!p.title) miss.push('job title');
-  if (!p.mobile) miss.push('mobile');
-  if (!p.email) miss.push('e-mail');
-  return miss; }
-function design(){return $('design').value;}
-function hostedUrl(){return true;}  /* no pictures are needed; the logo is optional */
-function finalHtml(){return build(person(), design(), 'final');}
-
+function person(){return TEAM[+$('preset').value];}
+function finalHtml(){return build(person(),$('design').value,'final');}
+function plainText(){var p=person();return [p.name,p.title,"SAR Labs · The brand owner's lab.",p.mobile&&'M '+p.mobile,'E '+p.email,'W sar-labs.com',p.linkedin&&'LinkedIn '+p.linkedin].filter(Boolean).join('\n');}
+function say(t,ok){$('status').className='status'+(ok?' ok':'');$('status').textContent=t;}
 function render(){
-  var key = design();
-  $('out').innerHTML = build(person(), key, 'light');
-  $('outDark').innerHTML = build(person(), key, 'dark');
-  $('outOff').innerHTML = build(person(), key, 'noimg');
-  $('plain').value = plainText();
-  var miss = missing(), st = $('status');
-  if (miss.length) { st.className = 'status warn'; st.textContent = 'Fill in before copying: ' + miss.join(', ') + '.'; }
-  else { st.className = 'status'; st.textContent = 'Signature size: ' + finalHtml().length.toLocaleString('en') + ' of 10,000 characters (the Gmail limit).'; }
+  var p=person(),c=$('design').value;$('out').innerHTML=build(p,c);$('outDark').innerHTML=build(p,c);$('outOff').innerHTML=build(p,c,'off');$('plain').value=plainText();
+  $('facts').innerHTML=[['Name',p.name],['Title',p.title],['Mobile',p.mobile||'Not added'],['E-mail',p.email],['LinkedIn',p.linkedin?'Linked':'Not added']].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';}).join('');
+  say('');
 }
-
-function plainText(){ var p = person(); return [p.name, p.title, 'SAR Labs · ' + COMPANY.tagline, (p.mobile ? 'M ' + p.mobile : ''), (p.email ? 'E ' + p.email : ''), 'W ' + COMPANY.web, (p.linkedin ? 'LinkedIn ' + p.linkedin : '')].filter(Boolean).join('\n'); }
-function copy(){
-  var miss0 = missing(); if (miss0.length) { var st0 = $('status'); st0.className = 'status warn'; st0.textContent = 'Not copied. Fill in first: ' + miss0.join(', ') + '.'; return; }
-  var html = finalHtml(), p = person();
-  var text = plainText() + '\n' + COMPANY.address1 + '\n' + COMPANY.address2;
-  function done(ok){ var st = $('status'); st.className = ok ? 'status ok' : 'status warn'; st.textContent = ok ? 'Copied. Paste it into the Gmail signature box.' : 'The browser refused the copy. Select the light preview with the mouse and copy it by hand.'; }
-  function handler(e){ e.clipboardData.setData('text/html', html); e.clipboardData.setData('text/plain', text); e.preventDefault(); }
-  document.addEventListener('copy', handler);
-  var ok = false;
-  try { ok = document.execCommand('copy'); } catch (err) { ok = false; }
-  document.removeEventListener('copy', handler);
-  if (ok) { done(true); return; }
-  if (navigator.clipboard && window.ClipboardItem) {
-    navigator.clipboard.write([new ClipboardItem({'text/html': new Blob([html], {type:'text/html'}), 'text/plain': new Blob([text], {type:'text/plain'})})]).then(function(){done(true);}, function(){done(false);});
-  } else { done(false); }
+function put(html,text,msg){
+  function on(e){if(html)e.clipboardData.setData('text/html',html);e.clipboardData.setData('text/plain',text);e.preventDefault();}
+  document.addEventListener('copy',on);var ok=false;try{ok=document.execCommand('copy');}catch(x){}document.removeEventListener('copy',on);
+  if(ok)return say(msg,1);
+  if(!navigator.clipboard)return say('The browser refused the copy. Try Chrome, Edge or Safari.');
+  (html?navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob([text],{type:'text/plain'})})]):navigator.clipboard.writeText(text)).then(function(){say(msg,1);},function(){say('The browser refused the copy. Try Chrome, Edge or Safari.');});
 }
-
-(function init(){
-  var sel = $('preset');
-  TEAM.forEach(function(t, i){ var o = document.createElement('option'); o.value = i; o.textContent = t.name || 'Someone else (empty form)'; sel.appendChild(o); });
-  function load(i){ var t = TEAM[i]; ['name','title','mobile','email','linkedin'].forEach(function(k){ $(k).value = t[k]; }); render(); }
-  sel.addEventListener('change', function(){ load(+sel.value); });
-  ['name','title','mobile','email','linkedin'].forEach(function(k){ $(k).addEventListener('input', render); });
-  var ds = $('design');
-  Object.keys(DESIGNS).forEach(function(k){ var o = document.createElement('option'); o.value = k; o.textContent = DESIGNS[k].label; ds.appendChild(o); });
-  ds.value = DEFAULT_DESIGN;
-  ds.addEventListener('change', render);
-  $('copy').addEventListener('click', copy);
-  load(0);
-})();
+TEAM.forEach(function(p,i){$('preset').add(new Option(p.name,i));});
+SOON.forEach(function(n){var o=new Option(n+' (not ready yet)','');o.disabled=true;$('preset').add(o);});
+Object.keys(COLOURS).forEach(function(k){$('design').add(new Option(COLOURS[k][0],k));});
+$('preset').onchange=$('design').onchange=render;
+$('copy').onclick=function(){put(finalHtml(),plainText(),'Copied. Paste it into the signature box of your mail app.');};
+$('code').onclick=function(){put('',finalHtml(),'HTML code copied. Paste it where the app asks for HTML or source code.');};
+render();
 </script>
 </body>
 </html>
