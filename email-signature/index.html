@@ -104,7 +104,7 @@ footer{margin:36px 8px 0;color:var(--iron)}
       <p class="mono eyebrow">For the SAR Labs team</p>
       <h1>Your e-mail signature.</h1>
     </div>
-    <p>Pick your name and a colour, then copy. It looks the same in every mail app, and every link works.</p>
+    <p>Pick your name and a style, then copy. Every link works.</p>
   </section>
 
   <div class="grid">
@@ -113,15 +113,17 @@ footer{margin:36px 8px 0;color:var(--iron)}
       <div class="body">
         <label for="preset" class="mono">Team member</label>
         <select id="preset"></select>
-        <label for="design" class="mono">Colour</label>
-        <select id="design"></select>
+        <label for="style" class="mono">Style</label>
+        <select id="style"></select>
+        <div id="colourRow"><label for="design" class="mono">Colour</label>
+        <select id="design"></select></div>
         <dl id="facts"></dl>
         <div class="actions">
           <button id="copy" class="cta" type="button"><span>Copy signature</span><i aria-hidden="true"></i></button>
           <button id="code" class="ghost" type="button">Copy HTML code</button>
         </div>
         <p class="status" id="status" role="status"></p>
-        <p class="hint">Your details are drawn into the signature, so they look the same in every mail app. To change them or add a colleague, ask the design team.</p>
+        <p class="hint" id="about"></p>
       </div>
     </div>
 
@@ -170,9 +172,9 @@ footer{margin:36px 8px 0;color:var(--iron)}
     <div class="tab"><span class="mono">05</span>How it is built</div>
     <div class="body">
       <div class="spec">
-        <p><b>Same everywhere</b>The signature is one picture, so no mail app can split it or change its colours, corners or typeface.</p>
-        <p><b>Working links</b>The rows inside the picture can be tapped in most mail apps. The line under it works in all of them.</p>
-        <p><b>Pictures blocked</b>The name and contacts appear as text, and the line of links stays.</p>
+        <p><b>Two styles</b>Folder card is one picture, so no mail app can change it. Text and picture keeps your details as real text, with one picture below.</p>
+        <p><b>Working links</b>Folder card: the rows can be tapped in most mail apps, the line under it in all of them. Text and picture: every contact is a normal link.</p>
+        <p><b>Pictures blocked</b>The name, contacts and links stay readable in both styles.</p>
         <p><b>Fixed addresses</b>Never move or delete the pictures online: every e-mail already sent points at them.</p>
       </div>
     </div>
@@ -180,13 +182,15 @@ footer{margin:36px 8px 0;color:var(--iron)}
   <footer class="mono">SAR Labs · The brand owner's lab.</footer>
 </div>
 <script>
-/* One signature = one whole picture (clickable areas inside it) and one line of text links. No table: some editors add borders and gaps to table cells. */
-var HOST='https://diaasarlabs1.github.io/sarlabs-website/email-signature/v4/';   /* fixed address: sent mails point here, never move or overwrite */
+/* Two styles. card: one whole picture (clickable areas inside it) and one line of text links, no table.
+   text: real text and links on the plain mail background, nothing behind them, and one stand-alone picture below. */
+var HOST='https://diaasarlabs1.github.io/sarlabs-website/email-signature/';   /* v4/ = folder card, v5/ = text and picture. Fixed addresses: sent mails point here, never move or overwrite */
 var WEB='https://sar-labs.com/';
 var TEAM=[{"id":"lutfi-kassar","name":"Lutfi Kassar","title":"Marketing & Business Development","mobile":"+90 534 088 54 00","email":"lutfi@sar-labs.com","linkedin":"https://www.linkedin.com/in/lutfi-kassar/"},
  {"id":"diaa-shehab","name":"Diaa Shehab","title":"Digital Marketing & Design Manager","mobile":"","email":"diaa@sar-labs.com","linkedin":""}];
 var SOON=["Yiğit Kassar","Talip"];
 var COLOURS={amethyst:['Smoky Amethyst','#433A57','#EDEDEC'],steel:['Dusty Steel Blue','#A3BED6','#131313'],olive:['Olivine Grey','#E3ECD4','#131313']};
+var STYLES={card:['Folder card','Your details are drawn into the picture, so they look the same in every mail app.'],text:['Text and picture','Your details are real text in Arial. Mail apps can recolour them in dark mode; the picture stays the same.']};
 var $=function(id){return document.getElementById(id);};
 function esc(t){return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
 function links(p){   /* the text line under the picture: works even where a mail app ignores the areas inside the picture */
@@ -194,7 +198,7 @@ function links(p){   /* the text line under the picture: works even where a mail
 }
 var AREAS={"lutfi-kassar": [[20, 96, 258, 118, "tel:+905340885400", "MOBILE"], [20, 118, 258, 140, "mailto:lutfi@sar-labs.com", "E-MAIL"], [270, 96, 480, 118, "https://sar-labs.com/", "WEB"], [270, 118, 480, 140, "https://www.linkedin.com/in/lutfi-kassar/", "LINKEDIN"]], "diaa-shehab": [[20, 96, 480, 118, "mailto:diaa@sar-labs.com", "E-MAIL"], [20, 118, 480, 140, "https://sar-labs.com/", "WEB"]]};   /* from build_picture.py: x1,y1,x2,y2,link,label */
 function build(p,c,mode){
-  var base=mode==='final'||!location.protocol.match(/file/)?HOST:'img/',W=480,H=268,id='sarlabs-v4-'+p.id,   /* unique per version: Gmail keeps an old map when a new signature is pasted over it */
+  var base=mode==='final'||!location.protocol.match(/file/)?HOST+'v4/':'img/',W=480,H=268,id='sarlabs-v4-'+p.id,   /* unique per version: Gmail keeps an old map when a new signature is pasted over it */
       F='font-family:Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;';
   function area(c4,href,alt){return '<area shape="rect" coords="'+c4.join(',')+'" href="'+esc(href)+'" alt="'+esc(alt)+'" target="_blank">';}
   var a=AREAS[p.id].map(function(x){return area(x.slice(0,4),x[4],x[5].charAt(0)+x[5].slice(1).toLowerCase());}).join('')+area([0,0,W,96],WEB,'SAR Labs')+area([0,146,W,H],WEB,'SAR Labs');
@@ -205,12 +209,30 @@ function build(p,c,mode){
     links(p).map(function(l){return '<a href="'+esc(l[1])+'" target="_blank" style="color:#7C7590;">'+l[0]+'</a>';}).join(' &nbsp;·&nbsp; ')+'</div>'+
     (mode==='off'?'':'<map name="'+id+'">'+a+'</map>');
 }
+var AD=['Yenişehir Mah., Mustafa Akyol Sk., MVK İş Merkezi','A1 Blok No: 186, 34912 Pendik / İstanbul, Türkiye'];
+/* grid, 460 wide: columns at 0, 264 and 324 (the left edge of the grey icon); four shared rows, so left and right sit on the same lines */
+function buildText(p,mode){
+  var src=(mode==='final'||!location.protocol.match(/file/)?HOST+'v5/':'img/')+'sarlabs-file.png',D=mode==='dark',   /* dark: preview only, how mail apps recolour text */
+      AM=D?'#BCB8C7':'#342A48',G=D?'#B7B7B5':'#5E5C59',INK=D?'#EDEDEC':'#131313',FF='font-family:Arial,Helvetica,sans-serif;',X='mso-line-height-rule:exactly;';
+  function t(s,z,lh,col,b){s=esc(s);return '<font face="Arial,Helvetica,sans-serif" size="'+(z>18?5:z>11?2:1)+'" color="'+col+'" style="'+FF+'font-size:'+z+'px;line-height:'+lh+'px;color:'+col+';">'+(b?'<b>'+s+'</b>':s)+'</font>';}
+  function a(h,s,z,lh,col){return '<a href="'+esc(h)+'" target="_blank" style="color:'+col+';text-decoration:none;">'+t(s,z,lh,col)+'</a>';}
+  function td(b,w,h,lh){return '<td nowrap width="'+w+'" height="'+h+'" align="left" valign="bottom" style="border:0;padding:0;width:'+w+'px;height:'+h+'px;font-size:11px;line-height:'+(lh||h)+'px;'+X+'white-space:nowrap;">'+(b||'&nbsp;')+'</td>';}
+  var S='&nbsp;&nbsp;';   /* keeps the columns apart when a reader enlarges the text */
+  function gap(h){return '<tr><td colspan="3" height="'+h+'" style="border:0;padding:0;height:'+h+'px;font-size:1px;line-height:'+h+'px;'+X+'">&nbsp;</td></tr>';}
+  var L=[t(p.name,22,26,AM,1),t(p.title,13,20,INK),a(WEB,AD[0],10,18,G),a(WEB,AD[1],10,18,G)],
+      R=[p.mobile&&['Mobile','tel:'+p.mobile.replace(/[^+\d]/g,''),p.mobile],['E-mail','mailto:'+p.email,p.email],['Web',WEB,'sar-labs.com'],p.linkedin&&['LinkedIn',p.linkedin,p.linkedin.replace(/\/$/,'').split('/').pop()]].filter(Boolean);
+  function row(k){var h=k?20:26,c=R[k];return '<tr>'+td(L[k]+S,264,h,k>1?18:0)+td(c&&t(c[0],12,h,G)+S,60,h)+td(c&&a(c[1],c[2],13,h,INK),136,h)+'</tr>';}
+  var pic=mode==='off'?t("SAR Labs. The brand owner's lab.",12,20,AM):'<img src="'+src+'" width="460" height="152" border="0" alt="SAR Labs. The brand owner\'s lab." style="display:block;border:0;width:460px;max-width:none;height:152px;'+FF+'font-size:12px;color:'+AM+';">';
+  return '<table role="presentation" width="460" cellpadding="0" cellspacing="0" border="0" style="width:460px;border:0;border-collapse:collapse;">'+row(0)+row(1)+gap(10)+row(2)+row(3)+gap(18)+
+    '<tr><td colspan="3" align="left" valign="top" style="border:0;padding:0;"><a href="'+WEB+'" target="_blank" style="text-decoration:none;">'+pic+'</a></td></tr></table>';
+}
+function make(mode){return $('style').value==='text'?buildText(person(),mode):build(person(),$('design').value,mode);}
 function person(){return TEAM[+$('preset').value];}
-function finalHtml(){return build(person(),$('design').value,'final');}
+function finalHtml(){return make('final');}
 function plainText(){var p=person();return [p.name,p.title,"SAR Labs · The brand owner's lab.",p.mobile&&'M '+p.mobile,'E '+p.email,'W sar-labs.com',p.linkedin&&'LinkedIn '+p.linkedin].filter(Boolean).join('\n');}
 var back;function say(t,ok){var b=$('copy').firstElementChild;clearTimeout(back);b.textContent=ok?'Copied':'Copy signature';if(ok)back=setTimeout(function(){b.textContent='Copy signature';},2500);$('status').className='status'+(ok?' ok':'');$('status').textContent=t;}
 function render(){
-  var p=person(),c=$('design').value;$('out').innerHTML=build(p,c);$('outDark').innerHTML=build(p,c);$('outOff').innerHTML=build(p,c,'off');$('plain').value=plainText();
+  var p=person(),st=$('style').value;$('out').innerHTML=make();$('outDark').innerHTML=make('dark');$('outOff').innerHTML=make('off');$('colourRow').hidden=st==='text';$('about').textContent=STYLES[st][1]+' To change them or add a colleague, ask the design team.';$('plain').value=plainText();
   $('facts').innerHTML=[['Name',p.name],['Title',p.title],['Mobile',p.mobile||'Not added'],['E-mail',p.email],['LinkedIn',p.linkedin?'Linked':'Not added']].map(function(x){return '<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>';}).join('');
   say('');
 }
@@ -224,7 +246,8 @@ function put(html,text,msg){
 TEAM.forEach(function(p,i){$('preset').add(new Option(p.name,i));});
 SOON.forEach(function(n){var o=new Option(n+' (not ready yet)','');o.disabled=true;$('preset').add(o);});
 Object.keys(COLOURS).forEach(function(k){$('design').add(new Option(COLOURS[k][0],k));});
-$('preset').onchange=$('design').onchange=render;
+Object.keys(STYLES).forEach(function(k){$('style').add(new Option(STYLES[k][0],k));});
+$('preset').onchange=$('style').onchange=$('design').onchange=render;
 $('copy').onclick=function(){put(finalHtml(),plainText(),'Copied. Paste it into the signature box of your mail app.');};
 $('code').onclick=function(){put('',finalHtml(),'HTML code copied. Paste it where the app asks for HTML or source code.');};
 render();
